@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     PANELA QUENTE — Digital Card (DEMO)
+     ATENCIÓN: todos los datos de esta página son FICTICIOS.
+     Nombre, teléfono, dirección y links son de ejemplo
+     (example.com está reservado para demos, no es un sitio real).
+
+     BILINGÜE: los textos que cambian de idioma llevan los
+     atributos data-es y data-en. Si agregas un texto nuevo,
+     ponle los dos y el botón ES/EN lo traduce solo.
+     ============================================================ -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-en="Panela Quente · Vila Nova, NJ" data-es="Panela Quente · Vila Nova, NJ">Panela Quente · Vila Nova, NJ</title>
+<meta name="description" content="Panela Quente — cocina casera brasileña en Vila Nova, NJ. Feijoada, moqueca y pão de queijo. Ordena en línea, reserva mesa o visítanos en 1190 Copacabana Ave.">
+<meta name="theme-color" content="#EF7B02">
+<meta name="robots" content="noindex">
+
+<!-- Open Graph (cómo se ve al compartir el link) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Panela Quente · Vila Nova, NJ">
+<meta property="og:description" content="Brazilian Home Cooking · Feijoada, moqueca y pão de queijo.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:url" content="https://example.com/card/">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- HERO: naranja de la marca + vapor + logo -->
+<div class="hero">
+  <div class="hero-vapor" aria-hidden="true"></div>
+
+  <!-- SELECTOR DE IDIOMA -->
+  <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+    <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+  </div>
+
+  <div class="hero-logo">
+    <img class="logo-img"
+      src="assets/img/logo.png"
+      alt="Panela Quente"
+      onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';">
+    <!-- Se muestra solo si falta assets/img/logo.png. -->
+    <div id="logo-fallback" class="logo-fallback">
+      <span class="word">Panela</span>
+      <span class="word2">Quente</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAME -->
+<div class="logo-area">
+  <h1 class="restaurant-name">Panela Quente</h1>
+  <div class="tagline"
+       data-en="Brazilian Home Cooking"
+       data-es="Cocina Casera Brasileña">Brazilian Home Cooking</div>
+  <div class="sub-tagline"
+       data-en="Feijoada · Moqueca · Pão de queijo"
+       data-es="Feijoada · Moqueca · Pão de queijo">Feijoada · Moqueca · Pão de queijo</div>
+  <div class="open-badge">
+    <span class="pulse-dot"></span>
+    <span class="badge-text" data-en="Open Today" data-es="Abierto hoy">Open Today</span>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- SOCIAL -->
+  <div class="social-row">
+    <a href="https://example.com/facebook/panelaquente" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Facebook
+    </a>
+    <a href="https://example.com/instagram/panelaquente" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle class="ig-hole" cx="12" cy="12" r="4"/><circle class="ig-hole" cx="17.5" cy="6.5" r="1.2"/></svg>
+      Instagram
+    </a>
+    <a href="https://example.com/tiktok/panelaquente" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.2v13.1a2.4 2.4 0 1 1-2.4-2.4c.2 0 .4 0 .6.1V9.5a5.9 5.9 0 0 0-.6 0 5.6 5.6 0 1 0 5.6 5.6V8.4a7 7 0 0 0 4.1 1.3V6.5a3.9 3.9 0 0 1-2.9-1.3A4 4 0 0 1 16.6 2z"/></svg>
+      TikTok
+    </a>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       BANNER DE PROMOCIONES
+       Para cambiar la promo: cambia la foto (promo-img src),
+       el texto (data-en / data-es) y el link del <a>.
+       Para quitarla, borra el section-label y este <a> completo.
+       ══════════════════════════════════════════════════════════ -->
+  <div class="section-label" data-en="Promotions" data-es="Promociones">Promotions</div>
+
+  <a href="https://example.com/promo" class="promo">
+    <img class="promo-img"
+      src="https://images.unsplash.com/photo-1628521061262-19b5cdb7eee5?auto=format&amp;fit=crop&amp;w=1200&amp;h=600&amp;q=80"
+      alt="" loading="lazy" aria-hidden="true">
+    <div class="promo-body">
+      <span class="promo-eyebrow" data-en="Weekend" data-es="Fin de semana">Weekend</span>
+      <span class="promo-title"
+            data-en="Feijoada Saturday · Full plate $18"
+            data-es="Sábado de Feijoada · Plato completo $18">Feijoada Saturday · Full plate $18</span>
+      <span class="promo-sub"
+            data-en="Saturdays only · Dine-in"
+            data-es="Solo sábados · En el restaurante">Saturdays only · Dine-in</span>
+      <span class="promo-cta" data-en="See offer ›" data-es="Ver oferta ›">See offer ›</span>
+    </div>
+  </a>
+
+  <!-- ORDER ONLINE -->
+  <a href="https://example.com/order" target="_blank" rel="noopener" class="cta-primary"
+     data-en="Order Online" data-es="Ordenar en línea">Order Online</a>
+
+  <!-- View Menu -->
+  <a href="https://example.com/menu" class="cta-secondary"
+     data-en="View Menu" data-es="Ver Menú">View Menu</a>
+
+  <!-- Reservations -->
+  <a href="https://example.com/reservations" target="_blank" rel="noopener" class="cta-secondary"
+     data-en="Book a Table" data-es="Reservar Mesa">Book a Table</a>
+
+  <!-- Leave a Review -->
+  <a href="https://example.com/review" target="_blank" rel="noopener" class="cta-secondary"
+     data-en="Leave a Review" data-es="Deja tu Reseña">Leave a Review</a>
+
+  <!-- Call + Directions -->
+  <div class="btn-grid">
+    <a href="tel:+15555550164" class="btn-half">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.16.82.36 1.53.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.1a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c1.28.34 1.99.54 2.81.7A2 2 0 0 1 22 15.41v1.51z"/></svg>
+      <span class="btn-half-text">
+        <span class="btn-half-label" data-en="Call Us" data-es="Llámanos">Call Us</span>
+        <span class="btn-half-value">(555) 555-0164</span>
+      </span>
+    </a>
+    <a href="https://example.com/directions" target="_blank" rel="noopener" class="btn-half">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      <span class="btn-half-text">
+        <span class="btn-half-label" data-en="Directions" data-es="Cómo llegar">Directions</span>
+        <span class="btn-half-value">1190 Copacabana Ave<br>Vila Nova, NJ 07030</span>
+      </span>
+    </a>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       GALERÍA DE FOTOS
+       Cambia cada src por la foto real. Recomendado: cuadradas,
+       800x800 px, menos de 300 KB cada una.
+       Para agregar o quitar fotos, duplica o borra un <button>.
+       ══════════════════════════════════════════════════════════ -->
+  <div class="section-label" data-en="From the Pot" data-es="De la Olla">From the Pot</div>
+
+  <div class="gallery">
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1709114107937-6dec855d9ab5?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="Table set with plates to share" data-alt-es="Mesa servida con platos para compartir"
+           alt="Table set with plates to share" loading="lazy">
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1559141680-d0bd7bc5af84?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="Pão de queijo fresh from the oven" data-alt-es="Pão de queijo recién horneado"
+           alt="Pão de queijo fresh from the oven" loading="lazy">
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="Slow-cooked stew straight from the pot" data-alt-es="Guiso de cocción lenta recién salido de la olla"
+           alt="Slow-cooked stew straight from the pot" loading="lazy">
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1653681472495-0a62d97e37fb?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="House plate with fresh juice" data-alt-es="Plato de la casa con jugo natural"
+           alt="House plate with fresh juice" loading="lazy">
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1560448075-3244c9fbefa8?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="Brigadeiro, the classic dessert" data-alt-es="Brigadeiro, el postre clásico"
+           alt="Brigadeiro, the classic dessert" loading="lazy">
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1626379907504-327b925f4b79?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="Today's plate, served hot" data-alt-es="El plato del día, bien caliente"
+           alt="Today's plate, served hot" loading="lazy">
+    </button>
+  </div>
+
+  <div class="gallery-hint"
+       data-en="Tap a photo to enlarge"
+       data-es="Toca una foto para ampliar">Tap a photo to enlarge</div>
+
+  <!-- HOURS -->
+  <div class="section-label" data-en="Hours" data-es="Horario">Hours</div>
+
+  <div class="hours-card">
+    <div class="hours-row" data-days="1,2,3,4,5">
+      <span class="hours-day" data-en="Monday – Friday" data-es="Lunes – Viernes">Monday – Friday</span>
+      <span class="hours-time">11am – 9pm</span>
+    </div>
+    <div class="hours-row" data-days="0,6">
+      <span class="hours-day" data-en="Saturday – Sunday" data-es="Sábado – Domingo">Saturday – Sunday</span>
+      <span class="hours-time">12pm – 10pm</span>
+    </div>
+    <div class="hours-row hours-happy">
+      <span class="hours-day" data-en="Buffet Lunch" data-es="Buffet de mediodía">Buffet Lunch</span>
+      <span class="hours-time">11am – 3pm</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="card-footer">
+  <img class="footer-logo" src="assets/img/logo.png" alt="Panela Quente" loading="lazy">
+  <div class="footer-demo" data-en="Demo · Fictitious data" data-es="Demo · Datos ficticios">Demo · Fictitious data</div>
+  <!-- Si algún día quieres que el crédito lleve link, cambia esta
+       línea por: Designed by <a href="URL">NMKT Digital</a> -->
+  <div class="footer-credit"><span data-en="Designed by" data-es="Diseñado por">Designed by</span> NMKT Digital</div>
+</div>
+
+<!-- LIGHTBOX de la galería -->
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lightbox-close" aria-label="Close / Cerrar">&times;</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+</div>
+
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>

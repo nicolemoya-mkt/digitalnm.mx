@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     MEXICAN CULTURE — Digital Card (DEMO)
+     ATENCIÓN: todos los datos de esta página son FICTICIOS.
+     Nombre, teléfono, dirección y links son de ejemplo
+     (example.com está reservado para demos, no es un sitio real).
+
+     BILINGÜE: los textos que cambian de idioma llevan los
+     atributos data-es y data-en. Si agregas un texto nuevo,
+     ponle los dos y el botón ES/EN lo traduce solo.
+     ============================================================ -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-en="Mexican Culture · Puerto Sol, CA" data-es="Mexican Culture · Puerto Sol, CA">Mexican Culture · Puerto Sol, CA</title>
+<meta name="description" content="Mexican Culture — cocina mexicana y mezcalería en Puerto Sol, CA. Antojitos, mezcal y brunch dominical. Ordena en línea, reserva mesa o visítanos en 615 Agave Row.">
+<meta name="theme-color" content="#E23A39">
+<meta name="robots" content="noindex">
+
+<!-- Open Graph (cómo se ve al compartir el link) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mexican Culture · Puerto Sol, CA">
+<meta property="og:description" content="Mexican Kitchen &amp; Mezcal Bar · Antojitos, mezcal y brunch.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta property="og:url" content="https://example.com/card/">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Bitter:wght@500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- HERO: crema + papel picado + logo -->
+<div class="hero">
+  <div class="hero-papel" aria-hidden="true"></div>
+
+  <!-- SELECTOR DE IDIOMA -->
+  <div class="lang-toggle" role="group" aria-label="Language / Idioma">
+    <button type="button" class="lang-btn" data-lang="es" aria-pressed="false">ES</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+  </div>
+
+  <div class="hero-logo">
+    <img class="logo-img"
+      src="assets/img/logo.png"
+      alt="Mexican Culture — established 2020"
+      onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';">
+    <!-- Se muestra solo si falta assets/img/logo.png. -->
+    <div id="logo-fallback" class="logo-fallback">
+      <span class="kicker">Estd 2020</span>
+      <span class="word">Mexican</span>
+      <span class="word2">Culture</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAME -->
+<div class="logo-area">
+  <h1 class="restaurant-name">Mexican Culture</h1>
+  <div class="tagline"
+       data-en="Mexican Kitchen &amp; Mezcal Bar"
+       data-es="Cocina Mexicana y Mezcalería">Mexican Kitchen &amp; Mezcal Bar</div>
+  <div class="sub-tagline"
+       data-en="Antojitos · Mezcal · Sunday Brunch"
+       data-es="Antojitos · Mezcal · Brunch dominical">Antojitos · Mezcal · Sunday Brunch</div>
+  <div class="open-badge">
+    <span class="pulse-dot"></span>
+    <span class="badge-text" data-en="Open Today" data-es="Abierto hoy">Open Today</span>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- SOCIAL -->
+  <div class="social-row">
+    <a href="https://example.com/facebook/mexicanculture" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Facebook
+    </a>
+    <a href="https://example.com/instagram/mexicanculture" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4" fill="#FFFFFF"/><circle cx="17.5" cy="6.5" r="1.2" fill="#FFFFFF"/></svg>
+      Instagram
+    </a>
+    <a href="https://example.com/tiktok/mexicanculture" target="_blank" rel="noopener" class="social-btn" aria-label="TikTok">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.2v13.1a2.4 2.4 0 1 1-2.4-2.4c.2 0 .4 0 .6.1V9.5a5.9 5.9 0 0 0-.6 0 5.6 5.6 0 1 0 5.6 5.6V8.4a7 7 0 0 0 4.1 1.3V6.5a3.9 3.9 0 0 1-2.9-1.3A4 4 0 0 1 16.6 2z"/></svg>
+      TikTok
+    </a>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       BANNER DE PROMOCIONES
+       Para cambiar la promo: cambia la foto (promo-img src),
+       el texto (data-en / data-es) y el link del <a>.
+       Para quitarla, borra el section-label y este <a> completo.
+       ══════════════════════════════════════════════════════════ -->
+  <div class="section-label" data-en="Promotions" data-es="Promociones">Promotions</div>
+
+  <a href="https://example.com/promo" class="promo">
+    <img class="promo-img"
+      src="https://images.unsplash.com/photo-1564767655658-4e6b365884ff?auto=format&amp;fit=crop&amp;w=1200&amp;h=600&amp;q=80"
+      alt="" loading="lazy" aria-hidden="true">
+    <div class="promo-body">
+      <span class="promo-eyebrow" data-en="New" data-es="Nuevo">New</span>
+      <span class="promo-title"
+            data-en="Mezcal flight + 3 antojitos $24"
+            data-es="Vuelo de mezcal + 3 antojitos $24">Mezcal flight + 3 antojitos $24</span>
+      <span class="promo-sub"
+            data-en="Tuesday to Thursday · After 6pm"
+            data-es="De martes a jueves · Después de las 6pm">Tuesday to Thursday · After 6pm</span>
+      <span class="promo-cta" data-en="See offer ›" data-es="Ver oferta ›">See offer ›</span>
+    </div>
+  </a>
+
+  <!-- ORDER ONLINE -->
+  <a href="https://example.com/order" target="_blank" rel="noopener" class="cta-primary"
+     data-en="Order Online" data-es="Ordenar en línea">Order Online</a>
+
+  <!-- View Menu -->
+  <a href="https://example.com/menu" class="cta-secondary"
+     data-en="View Menu" data-es="Ver Menú">View Menu</a>
+
+  <!-- Reservations -->
+  <a href="https://example.com/reservations" target="_blank" rel="noopener" class="cta-secondary"
+     data-en="Book a Table" data-es="Reservar Mesa">Book a Table</a>
+
+  <!-- Leave a Review -->
+  <a href="https://example.com/review" target="_blank" rel="noopener" class="cta-secondary"
+     data-en="Leave a Review" data-es="Deja tu Reseña">Leave a Review</a>
+
+  <!-- Call + Directions -->
+  <div class="btn-grid">
+    <a href="tel:+15555550198" class="btn-half">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.16.82.36 1.53.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.1a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c1.28.34 1.99.54 2.81.7A2 2 0 0 1 22 15.41v1.51z"/></svg>
+      <span class="btn-half-text">
+        <span class="btn-half-label" data-en="Call Us" data-es="Llámanos">Call Us</span>
+        <span class="btn-half-value">(555) 555-0198</span>
+      </span>
+    </a>
+    <a href="https://example.com/directions" target="_blank" rel="noopener" class="btn-half">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      <span class="btn-half-text">
+        <span class="btn-half-label" data-en="Directions" data-es="Cómo llegar">Directions</span>
+        <span class="btn-half-value">615 Agave Row<br>Puerto Sol, CA 92110</span>
+      </span>
+    </a>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════
+       GALERÍA DE FOTOS DEL RESTAURANTE
+       Cambia cada src por la foto real. Recomendado: cuadradas,
+       800x800 px, menos de 300 KB cada una.
+       Para agregar o quitar fotos, duplica o borra un <button>.
+       ══════════════════════════════════════════════════════════ -->
+  <div class="section-label" data-en="Our Place" data-es="Nuestro Lugar">Our Place</div>
+
+  <div class="gallery">
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1775679784685-1535499768c9?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="Dining room decorated with flowers and lights" data-alt-es="Comedor decorado con flores y luces"
+           alt="Dining room decorated with flowers and lights" loading="lazy">
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1770888844646-db7f5ba042ef?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="Neon margarita sign at the bar" data-alt-es="Letrero de neón de margaritas en la barra"
+           alt="Neon margarita sign at the bar" loading="lazy">
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1545093149-618ce3bcf49d?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="Antojitos served with fresh vegetables" data-alt-es="Antojitos servidos con verduras frescas"
+           alt="Antojitos served with fresh vegetables" loading="lazy">
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1785374119903-0ebe330f6189?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="Dining room ready for the evening" data-alt-es="El comedor listo para la noche"
+           alt="Dining room ready for the evening" loading="lazy">
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1599488400918-5f5f96b3f463?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="House specialty on the table" data-alt-es="La especialidad de la casa en la mesa"
+           alt="House specialty on the table" loading="lazy">
+    </button>
+    <button type="button" class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1691982803702-7f10405c3d9b?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=80"
+           data-alt-en="Outdoor tables on the patio" data-alt-es="Mesas al aire libre en el patio"
+           alt="Outdoor tables on the patio" loading="lazy">
+    </button>
+  </div>
+
+  <div class="gallery-hint"
+       data-en="Tap a photo to enlarge"
+       data-es="Toca una foto para ampliar">Tap a photo to enlarge</div>
+
+  <!-- HOURS -->
+  <div class="section-label" data-en="Hours" data-es="Horario">Hours</div>
+
+  <div class="hours-card">
+    <div class="hours-row hours-closed" data-days="1">
+      <span class="hours-day" data-en="Monday" data-es="Lunes">Monday</span>
+      <span class="hours-time" data-en="Closed" data-es="Cerrado">Closed</span>
+    </div>
+    <div class="hours-row" data-days="2,3,4">
+      <span class="hours-day" data-en="Tuesday – Thursday" data-es="Martes – Jueves">Tuesday – Thursday</span>
+      <span class="hours-time">11am – 10pm</span>
+    </div>
+    <div class="hours-row" data-days="5,6">
+      <span class="hours-day" data-en="Friday – Saturday" data-es="Viernes – Sábado">Friday – Saturday</span>
+      <span class="hours-time">11am – 12am</span>
+    </div>
+    <div class="hours-row" data-days="0">
+      <span class="hours-day" data-en="Sunday" data-es="Domingo">Sunday</span>
+      <span class="hours-time">9am – 9pm</span>
+    </div>
+    <div class="hours-row hours-happy">
+      <span class="hours-day" data-en="Sunday Brunch" data-es="Brunch dominical">Sunday Brunch</span>
+      <span class="hours-time">9am – 1pm</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="card-footer">
+  <img class="footer-logo" src="assets/img/logo-white.png" alt="Mexican Culture" loading="lazy">
+  <div class="footer-demo" data-en="Demo · Fictitious data" data-es="Demo · Datos ficticios">Demo · Fictitious data</div>
+  <!-- Si algún día quieres que el crédito lleve link, cambia esta
+       línea por: Designed by <a href="URL">NMKT Digital</a> -->
+  <div class="footer-credit"><span data-en="Designed by" data-es="Diseñado por">Designed by</span> NMKT Digital</div>
+</div>
+
+<!-- LIGHTBOX de la galería -->
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="lightbox-close" aria-label="Close / Cerrar">&times;</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+</div>
+
+<script src="assets/js/script.js"></script>
+
+</body>
+</html>

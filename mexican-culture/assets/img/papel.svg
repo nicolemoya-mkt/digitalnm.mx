@@ -1,0 +1,10 @@
+<!-- Papel picado: una banderita. Se repite en horizontal desde el CSS. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="62" height="54" viewBox="0 0 62 54">
+  <rect x="0" y="0" width="62" height="3" fill="#C22B2A"/>
+  <path d="M0 3h62L31 50z" fill="#E23A39"/>
+  <circle cx="31" cy="15" r="4.4" fill="#FFF7F1"/>
+  <circle cx="21" cy="25" r="3.1" fill="#FFF7F1"/>
+  <circle cx="41" cy="25" r="3.1" fill="#FFF7F1"/>
+  <circle cx="31" cy="31" r="3.1" fill="#FFF7F1"/>
+  <circle cx="31" cy="40" r="2.2" fill="#FFF7F1"/>
+</svg>

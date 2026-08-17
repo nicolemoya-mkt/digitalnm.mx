@@ -1,0 +1,12 @@
+# Normaliza los finales de linea: LF dentro del repositorio y lo que
+# use tu sistema al trabajar. Sin esto, Windows y Mac se pelean y
+# aparecen cambios falsos en archivos que nadie toco.
+* text=auto
+
+# Binarios: que git no intente "arreglarlos"
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary

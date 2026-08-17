@@ -1,0 +1,715 @@
+/* ============================================================
+   Panela Quente — Digital Card (DEMO, datos ficticios)
+   Marca (tomada del logo): #EF7B02 naranja · #02685B verde azulado
+                            · #FFFFFF blanco
+   Tipografía: Alfa Slab One (títulos) + Karla (textos)
+   Designed by NMKT Digital
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Colores de marca — muestreados del logo */
+  --orange:      #EF7B02;   /* naranja exacto del logo */
+  --orange-dark: #D06A00;
+  --orange-soft: #FDEBD6;
+
+  --teal:        #02685B;   /* verde azulado de la olla */
+  --teal-dark:   #014E44;
+  --teal-soft:   #DDF0EC;
+
+  /* Neutros cálidos */
+  --cream:       #FFF6EC;   /* fondo de la página */
+  --white:       #FFFFFF;   /* tarjetas */
+  --sand:        #F2E2CE;   /* bordes */
+  --sand-2:      #E5CFB2;
+  --ink:         #2A1A0A;   /* texto principal */
+  --ink-soft:    #6B5140;   /* texto secundario */
+
+  --live:        #1E9E63;   /* verde del punto de "Abierto ahora" */
+
+  /* ── AJUSTES DEL HERO ───────────────────────────────────────
+       --logo-w    : ancho del logo en el hero.
+       --hero-h    : alto del bloque naranja del hero.
+       --vapor-op  : qué tan visible es el vapor del fondo.
+     ─────────────────────────────────────────────────────────── */
+  --logo-w:   clamp(190px, 50vw, 290px);
+  --hero-h:   clamp(250px, 52vw, 350px);
+  --vapor-op: 0.55;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  min-height: 100vh;
+  font-family: 'Karla', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: var(--hero-h);
+  overflow: hidden;
+  background: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(30px, 7vw, 44px) 20px;
+}
+
+/* Volutas de vapor de fondo, como las que salen de la olla del logo */
+.hero-vapor {
+  position: absolute;
+  inset: 0;
+  background-image: url('../img/vapor.svg');
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  opacity: var(--vapor-op);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── SELECTOR DE IDIOMA ── */
+.lang-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--white);
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(42,26,10,0.16);
+}
+
+.lang-btn {
+  font-family: 'Karla', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  /* Área de toque cómoda en celular */
+  min-width: 44px;
+  min-height: 32px;
+}
+
+.lang-btn:hover { color: var(--ink); }
+
+.lang-btn.is-active {
+  background: var(--teal);
+  color: var(--white);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--teal-dark);
+  outline-offset: 2px;
+}
+
+/* ── LOGO ── */
+.hero-logo {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo del archivo (proporción real 407:422, casi cuadrado) */
+.logo-img {
+  width: var(--logo-w);
+  max-width: 72vw;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(120,55,0,0.28));
+}
+
+/* Placeholder: se muestra solo si falta assets/img/logo.png. */
+.logo-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo-fallback .word,
+.logo-fallback .word2 {
+  font-family: 'Alfa Slab One', serif;
+  font-size: clamp(38px, 12vw, 58px);
+  color: var(--white);
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+/* ── NAME AREA ── */
+.logo-area {
+  width: 100%;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(22px, 6vw, 30px) 20px;
+  border-bottom: 1px solid var(--sand);
+}
+
+.restaurant-name {
+  font-family: 'Alfa Slab One', serif;
+  font-weight: 400;
+  font-size: clamp(27px, 7.2vw, 42px);
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  text-align: center;
+  /* Alfa Slab One es muy alta: sin este interlineado se cortan
+     los acentos cuando el nombre salta de línea */
+  line-height: 1.14;
+}
+
+.tagline {
+  font-family: 'Karla', sans-serif;
+  font-weight: 800;
+  font-size: clamp(12px, 3.2vw, 15px);
+  letter-spacing: 0.16em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.sub-tagline {
+  font-size: clamp(11px, 2.9vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  margin-top: 8px;
+  text-align: center;
+}
+
+.open-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: var(--teal-soft);
+  border: 1.5px solid #B9DFD7;
+  border-radius: 999px;
+  font-family: 'Karla', sans-serif;
+  font-size: clamp(10px, 2.7vw, 12px);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  margin-top: 14px;
+}
+
+.pulse-dot {
+  width: 7px; height: 7px;
+  flex-shrink: 0;
+  background: var(--live);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ── CONTENT ── */
+.content {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 36px) clamp(16px, 4.5vw, 28px) 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── SOCIAL ROW ── */
+.social-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.social-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  padding: 16px 0;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1.5px solid var(--sand);
+  color: var(--ink-soft);
+  font-size: clamp(10px, 2.7vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  flex: 1;
+}
+
+.social-btn:hover { background: var(--teal); border-color: var(--teal); color: var(--white); }
+
+.social-btn svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* El agujero del icono de Instagram toma el color del fondo del botón */
+.ig-hole { fill: var(--white); }
+.social-btn:hover .ig-hole { fill: var(--teal); }
+
+/* ── BANNER DE PROMOCIONES ── */
+.promo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: clamp(172px, 45vw, 215px);
+  border-radius: 16px;
+  border: 1.5px solid var(--sand);
+  background: var(--white);
+  text-decoration: none;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 16px rgba(42,26,10,0.08);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.promo:hover {
+  box-shadow: 0 10px 26px rgba(42,26,10,0.16);
+  transform: translateY(-2px);
+}
+
+.promo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Degradado verde azulado sobre la foto: el texto va del lado sólido */
+.promo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg,
+    rgba(1,78,68,0.97) 0%,
+    rgba(2,104,91,0.92) 44%,
+    rgba(2,104,91,0.52) 76%,
+    rgba(2,104,91,0.18) 100%);
+}
+
+.promo-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: clamp(18px, 5vw, 24px);
+  max-width: 78%;
+}
+
+.promo-eyebrow {
+  font-family: 'Karla', sans-serif;
+  font-size: clamp(10px, 2.6vw, 11px);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--orange);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.promo-title {
+  font-family: 'Alfa Slab One', serif;
+  font-size: clamp(18px, 4.8vw, 26px);
+  font-weight: 400;
+  /* Alfa Slab One necesita aire para los acentos (Sábado) */
+  line-height: 1.24;
+  color: var(--white);
+}
+
+.promo-sub {
+  font-size: clamp(12px, 3.2vw, 14px);
+  font-weight: 500;
+  color: rgba(255,255,255,0.90);
+  line-height: 1.35;
+}
+
+.promo-cta {
+  margin-top: 4px;
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+  border-bottom: 2px solid rgba(255,255,255,0.5);
+  padding-bottom: 2px;
+}
+
+/* ── BUTTONS ── */
+.cta-primary {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  /* Texto oscuro sobre el naranja: el blanco sobre este naranja
+     no alcanza contraste suficiente para leerse bien. */
+  background: var(--orange);
+  color: var(--ink);
+  text-align: center;
+  padding: 19px 22px;
+  font-family: 'Alfa Slab One', serif;
+  font-weight: 400;
+  font-size: clamp(14px, 3.6vw, 17px);
+  letter-spacing: 0.02em;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 14px rgba(239,123,2,0.30);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.cta-primary:hover {
+  background: var(--orange-dark);
+  box-shadow: 0 6px 20px rgba(208,106,0,0.38);
+}
+
+.cta-secondary {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  background: var(--white);
+  color: var(--ink);
+  text-align: center;
+  padding: 17px 22px;
+  font-weight: 700;
+  font-size: clamp(13px, 3.5vw, 15px);
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--sand-2);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.cta-secondary:hover { border-color: var(--teal); color: var(--teal-dark); background: var(--teal-soft); }
+
+/* ── 2-COL GRID ── */
+.btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.btn-half {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  text-decoration: none;
+  background: var(--white);
+  color: var(--ink-soft);
+  text-align: center;
+  padding: 22px 14px;
+  border: 1.5px solid var(--sand);
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-half:hover { border-color: var(--teal); box-shadow: 0 4px 14px rgba(42,26,10,0.10); }
+
+.btn-half svg {
+  width: 26px; height: 26px;
+  flex-shrink: 0;
+  stroke: var(--teal); fill: none;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.btn-half-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-half-label {
+  font-size: clamp(10px, 2.7vw, 12px);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.btn-half-value {
+  font-size: clamp(13px, 3.4vw, 15px);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-family: 'Alfa Slab One', serif;
+  font-weight: 400;
+  font-size: clamp(13px, 3.3vw, 16px);
+  letter-spacing: 0.06em;
+  color: var(--teal);
+  text-align: center;
+  margin: clamp(26px, 7vw, 34px) 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-label::before,
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sand);
+}
+
+/* ── GALERÍA DE FOTOS ──
+   En celular: tira horizontal que se desliza con el dedo.
+   En pantalla grande: rejilla de 3 columnas. */
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 68%;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sand-2) transparent;
+}
+
+.gallery::-webkit-scrollbar { height: 6px; }
+.gallery::-webkit-scrollbar-track { background: transparent; }
+.gallery::-webkit-scrollbar-thumb { background: var(--sand-2); border-radius: 3px; }
+
+.gallery-item {
+  /* Es un <button> para que funcione con teclado */
+  scroll-snap-align: center;
+  display: block;
+  padding: 0;
+  border: 1.5px solid var(--sand);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--white);
+  cursor: pointer;
+  aspect-ratio: 1 / 1;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.gallery-item:hover {
+  border-color: var(--teal);
+  box-shadow: 0 6px 18px rgba(42,26,10,0.14);
+  transform: translateY(-2px);
+}
+
+.gallery-item:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-hint {
+  font-size: clamp(10px, 2.7vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* ── LIGHTBOX de la galería ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20,12,4,0.92);
+}
+
+.lightbox[hidden] { display: none; }
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 86vh;
+  border-radius: 14px;
+  border: 3px solid var(--white);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 44px; height: 44px;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--white);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lightbox-close:hover { background: var(--orange); color: var(--ink); }
+
+/* ── HOURS ── */
+.hours-card {
+  background: var(--white);
+  border: 1.5px solid var(--sand);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px clamp(16px, 4.5vw, 22px);
+  border-bottom: 1px solid var(--sand);
+  font-size: clamp(13px, 3.4vw, 15px);
+}
+
+.hours-row:last-child { border-bottom: none; }
+.hours-day  { color: var(--ink-soft); font-weight: 500; }
+
+.hours-time {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: clamp(13px, 3.4vw, 15px);
+  white-space: nowrap;
+}
+
+/* Día de hoy: barra naranja + fondo crema suave */
+.hours-row.today {
+  background: var(--orange-soft);
+  border-left: 5px solid var(--orange);
+  padding-left: calc(clamp(16px, 4.5vw, 22px) - 5px);
+}
+
+.hours-row.today .hours-day  { color: var(--ink); font-weight: 700; }
+.hours-row.today .hours-time { color: var(--ink); }
+
+.hours-row.hours-happy { background: var(--teal-soft); }
+.hours-row.hours-happy .hours-day  { color: var(--teal-dark); font-weight: 700; }
+.hours-row.hours-happy .hours-time { color: var(--teal-dark); }
+
+/* ── FOOTER ── */
+/* El footer repite el naranja del hero y cierra la tarjeta.
+   Se probó con fondo verde azulado y el logo en blanco, pero al
+   pintar todo de blanco las letras se funden con la olla y no se
+   leen. Sobre el naranja va el logo tal cual, con su contraste. */
+.card-footer {
+  width: 100%;
+  background: var(--orange);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(30px, 8vw, 42px) 24px clamp(30px, 8vw, 40px);
+  gap: 12px;
+}
+
+.footer-logo {
+  width: clamp(120px, 30vw, 150px);
+  height: auto;
+  display: block;
+}
+
+.footer-demo {
+  font-size: clamp(10px, 2.6vw, 11px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.footer-credit {
+  font-size: clamp(10px, 2.6vw, 11px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(42,26,10,0.62);
+}
+
+/* ── ESCRITORIO: la galería pasa a rejilla ── */
+@media (min-width: 601px) {
+  .gallery {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-columns: auto;
+    gap: 12px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+}
+
+/* ── CELULAR ── */
+@media (max-width: 600px) {
+  .content { padding-bottom: 44px; }
+
+  /* Call / Directions: una columna, icono a la izquierda */
+  .btn-grid { grid-template-columns: 1fr; }
+
+  .btn-half {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 14px;
+    padding: 16px 18px;
+  }
+
+  .btn-half-text { align-items: flex-start; }
+
+  .promo-body { max-width: 88%; }
+}
+
+/* Pantallas muy angostas (iPhone SE y similares) */
+@media (max-width: 360px) {
+  .social-btn { font-size: 9px; letter-spacing: 0.06em; }
+  .gallery { grid-auto-columns: 78%; }
+  .lang-toggle { top: 10px; right: 10px; }
+}
+
+/* Respeta a quien pide menos animación */
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot { animation: none; }
+  .promo, .gallery-item { transition: none; }
+  .promo:hover, .gallery-item:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}

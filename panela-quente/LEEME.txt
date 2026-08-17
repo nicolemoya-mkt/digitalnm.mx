@@ -1,0 +1,257 @@
+====================================================
+  PANELA QUENTE — DIGITAL CARD  (DEMO)
+  Colores de marca: #EF7B02 naranja · #02685B verde azulado
+  Tipografia: Alfa Slab One (titulos) + Karla (textos)
+  Designed by NMKT Digital
+====================================================
+
+
+>>> IMPORTANTE: ESTA TARJETA ES UNA DEMO <<<
+------------------------------------------
+Todos los datos son INVENTADOS. No corresponden a ningun
+negocio real. Antes de usarla con un cliente hay que
+reemplazar TODO lo de la lista de mas abajo.
+
+  Negocio ....... Panela Quente        (ficticio)
+  Telefono ...... (555) 555-0164       (rango 555-01xx, reservado
+                                        para ejemplos, no existe)
+  Direccion ..... 1190 Copacabana Ave, Vila Nova, NJ 07030 (ficticia)
+  Links ......... todos apuntan a example.com, un dominio que
+                  la IANA reserva para demos. No es un sitio real.
+  Fotos ......... son de Unsplash (gratis), cargadas por internet.
+                  Ver la seccion GALERIA mas abajo.
+
+El index.html lleva <meta name="robots" content="noindex"> para
+que Google no la indexe mientras sea demo. Quitalo cuando la
+tarjeta ya tenga los datos reales.
+
+
+UN DETALLE DEL NOMBRE
+---------------------
+"Panela Quente" es portugues de Brasil (olla caliente), no
+espanol. El boton de idioma quedo en ES / EN como en las otras
+tres cards, para que las cuatro funcionen igual. Si algun dia
+esta card es para un cliente brasileno de verdad, se le puede
+agregar portugues: se copia el patron de data-es / data-en y se
+agrega data-pt, mas un tercer boton. Dime y lo hago.
+
+
+LAS CUATRO CARDS
+----------------
+Las cuatro funcionan igual por dentro (mismo boton ES/EN, mismo
+banner de promos, misma galeria con lightbox). Lo que cambia es
+el diseno, y lo decide el logo de cada una:
+
+  mexican-culture ...... claro (crema y rojo)
+  taqueria-del-pueblo .. oscuro (navy y rojo)
+  tastee ............... oscuro (verde y crema)
+  panela-quente (esta) . naranja + crema + verde azulado
+
+Cada una usa el color exacto de su logo, por eso el logo se
+integra en vez de verse pegado encima.
+
+
+ESTRUCTURA DE LA CARPETA
+------------------------
+  panela-quente/
+  |
+  |-- index.html                  La pagina (textos, links, horarios)
+  |-- LEEME.txt                   Este archivo
+  |-- baed1902...jpg              El logo original que me pasaste
+  |
+  `-- assets/
+      |-- css/
+      |   `-- style.css           Estilos, colores y tipografia
+      |-- js/
+      |   `-- script.js           Idioma + Abierto/Cerrado + lightbox
+      `-- img/
+          |-- favicon.svg         Icono de la pestana (la olla)
+          |-- logo.png            Logo recortado, fondo transparente
+          |-- vapor.svg           Las volutas de vapor del hero
+          `-- og.jpg              Imagen al compartir el link
+
+Sube la carpeta COMPLETA, sin separar los archivos.
+Las rutas son relativas: si mueves algo de lugar, se rompe.
+
+
+EL LOGO Y POR QUE EL FOOTER ES NARANJA
+--------------------------------------
+logo.png se genero del JPG original quitandole el fondo naranja,
+asi que tiene transparencia real. Mide 407 x 422 px (casi cuadrado).
+Trae las letras en blanco y la olla en verde azulado.
+
+Se probo poner el footer en verde azulado con una version del
+logo toda blanca, pero no funciono: al pintar todo de blanco,
+las letras blancas se funden con la olla blanca y el nombre deja
+de leerse. Por eso el footer quedo naranja, con el logo tal cual.
+
+Si cambias el logo, respeta la regla: este logo necesita fondo
+naranja (o cualquier fondo donde el blanco y el verde azulado
+se distingan). Sobre blanco o crema NO se leeria.
+
+Para ajustar el tamano, en style.css:
+
+  --logo-w: clamp(190px, 50vw, 290px);
+
+Ese clamp() es el que lo hace responsivo: 190px minimo, 290px
+maximo, y en medio crece segun el ancho de la pantalla. Casi
+todos los tamanos de letra usan lo mismo, por eso se ve bien
+de un iPhone SE a un monitor grande.
+
+
+EL VAPOR DEL FONDO
+------------------
+El patron del hero es assets/img/vapor.svg, un solo mosaico que
+el CSS repite. Recupera las volutas que salen de la olla del
+logo. Para bajarlo o quitarlo, en style.css:
+
+  --vapor-op: 0.55;    (0 = sin vapor)
+
+
+OTRO DETALLE DE COLOR
+---------------------
+Sobre el naranja de la marca, el texto BLANCO no se lee bien
+(quedan muy parecidos de brillo). Por eso el boton de "Ordenar
+en linea" y los textos del footer van en cafe muy oscuro, no en
+blanco. Y al reves: el naranja como TEXTO sobre el fondo crema
+tampoco se lee, por eso los textos de acento van en verde
+azulado. Regla corta:
+
+  naranja ....... solo para rellenos, con texto oscuro encima
+  verde azulado . para textos de acento y para el degradado
+                  de la promo, con texto blanco encima
+
+Si cambias los colores, respeta eso o los textos dejan de leerse.
+
+
+BOTON DE IDIOMA (ES / EN)
+-------------------------
+Arriba a la derecha hay un boton ES / EN que cambia TODA la
+pagina, incluido el titulo de la pestana y el aviso de
+"Abierto ahora".
+
+Como funciona: cada texto lleva dos atributos en el HTML.
+
+  <a class="cta-primary"
+     data-en="Order Online"
+     data-es="Ordenar en linea">Order Online</a>
+
+Si agregas un boton o texto nuevo, ponle data-en y data-es
+y se traduce solo. NO hay que tocar el script.js.
+
+El idioma que elige el visitante se guarda en su navegador.
+La primera vez usa el idioma de su celular.
+
+OJO: si le pones solo uno de los dos atributos, ese texto no
+se traduce. Van siempre los dos.
+
+
+HORARIO Y AVISO DE ABIERTO / CERRADO
+------------------------------------
+Ojo con esta card: entre semana y fin de semana abre a horas
+distintas (11am de lunes a viernes, 12pm sabado y domingo).
+
+El horario esta en assets/js/script.js, en la tabla SCHEDULE.
+Es un reloj de 24 horas:
+
+  0: [12, 22],   domingo    12pm - 10pm
+  1: [11, 21],   lunes      11am - 9pm
+  ...
+
+  null ............... ese dia el negocio cierra todo el dia
+  [11, 21] ........... abre 11am, cierra 9pm
+  Despues de medianoche: numero mayor a 24.
+                     La 1am es 25, las 2am son 26.
+
+IMPORTANTE: si cambias el horario, cambialo en LOS DOS lados:
+  - assets/js/script.js, la tabla SCHEDULE
+  - index.html, el bloque "HOURS" (lo que se ve en pantalla)
+Si no, el aviso dice una cosa y la tabla otra.
+
+
+BANNER DE PROMOCIONES
+---------------------
+Es el bloque verde azulado con foto, debajo de las redes.
+En index.html busca el comentario "BANNER DE PROMOCIONES":
+
+  promo-img src ..... la foto de fondo (horizontal, 1200x600)
+  promo-eyebrow ..... la pastilla naranja chica ("Fin de semana")
+  promo-title ....... el titulo grande
+  promo-sub ......... la letra chica (condiciones)
+  promo-cta ......... el texto del link
+  href del <a> ...... a donde lleva al tocarlo
+
+Para quitar el banner: borra el <a class="promo"> completo y
+el <div class="section-label"> que dice Promociones.
+
+
+GALERIA DE FOTOS
+----------------
+En celular es una tira que se desliza con el dedo; en
+computadora es una rejilla de 3 columnas. Al tocar una foto
+se abre grande (se cierra con la X, con Escape o tocando afuera).
+
+Ahora trae 6 fotos de Unsplash cargadas por internet, para que
+la demo se vea llena. IMPORTANTE: al ser links externos, si no
+hay internet las fotos no salen.
+
+Para poner las fotos reales del negocio:
+  1. Guardalas en assets/img/gallery/ (creala)
+  2. Recortalas CUADRADAS, 800x800 px, menos de 300 KB cada una
+  3. En index.html cambia cada src, por ejemplo:
+       src="assets/img/gallery/foto-1.jpg"
+  4. Cambia tambien data-alt-en y data-alt-es: es la
+     descripcion que leen los lectores de pantalla y la que
+     sale si la foto no carga.
+
+Para agregar o quitar fotos, duplica o borra un bloque
+<button class="gallery-item"> completo.
+
+
+COMO SUBIRLA
+------------
+Opcion A · WordPress / cPanel
+  1. Entra por FTP o cPanel > Administrador de archivos
+  2. Ve a la raiz del sitio (public_html)
+  3. Sube la carpeta completa
+  4. Recomendado: renombrala sin espacios, por ejemplo
+     "card-panela-quente". Los espacios ensucian el link
+     (se ven como %20).
+
+Opcion B · Netlify (gratis, 30 segundos)
+  1. Entra a netlify.com/drop
+  2. Arrastra la carpeta completa
+  3. Te da el link al instante
+
+Opcion C · Probarla antes de subir
+  Doble clic en index.html - se abre en tu navegador.
+  Para verla como en celular: F12 y luego Ctrl+Shift+M
+
+
+CHECKLIST PARA VOLVERLA REAL
+----------------------------
+[ ] Nombre del negocio (index.html: <title>, <h1>, og:title
+    y el alt de las dos imagenes del logo)
+[ ] Telefono: aparece DOS veces, en el href="tel:+1..." y en
+    el texto visible. Cambia los dos.
+[ ] Direccion y el link de Google Maps
+[ ] Los 3 links de redes sociales
+[ ] Order Online / View Menu / Reservar / Leave a Review
+[ ] La promo del banner y su foto
+[ ] Las 6 fotos de la galeria (ver arriba)
+[ ] El horario en LOS DOS lados (ver arriba)
+[ ] og:url y og:image
+[ ] Quitar el <meta name="robots" content="noindex">
+[ ] Quitar el aviso "Demo · Datos ficticios" del footer
+    (index.html, div class="footer-demo")
+
+
+DONDE CAMBIAR CADA COSA
+-----------------------
+  Textos, links, fotos ............... index.html
+  Colores y tipografia ............... assets/css/style.css (en :root)
+  Horario / idioma / lightbox ........ assets/js/script.js
+
+Los colores y las fuentes estan como variables al inicio del
+CSS. Cambias --orange, --teal o --cream ahi, y cambia toda la
+pagina de golpe.

@@ -1,0 +1,770 @@
+/* ============================================================
+   Taquería Del Pueblo — Digital Card (DEMO, datos ficticios)
+   Marca (tomada del logo): #09294F navy · #F53B3F rojo · #EDF3F7 blanco
+   Tipografía: Anton (títulos, igual que el logo)
+               Barlow Condensed (etiquetas y botones)
+               Barlow (textos)
+   Designed by NMKT Digital
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Colores de marca — muestreados del logo */
+  --red:        #F53B3F;   /* rojo del logo: rellenos y botón principal */
+  --red-hover:  #FF5A5D;
+  --red-light:  #FF6B6E;   /* rojo aclarado: textos chicos sobre navy */
+  --red-muted:  #B14247;   /* rojo apagado: bordes y etiquetas */
+  --red-deep:   #C82A2E;
+
+  --cream:      #EDF3F7;
+  --cream-dim:  #9FB4CC;
+
+  /* Azules del logo, del más oscuro al más claro */
+  --navy-deep:  #061C38;   /* fondo de la página */
+  --navy:       #09294F;   /* navy exacto del logo (hero) */
+  --navy-2:     #0C3260;   /* tarjetas y botones */
+  --navy-3:     #114078;   /* hover */
+  --line:       #1B4374;
+  --line-soft:  #10315A;
+
+  --live:       #45C46A;   /* verde solo para el punto de "Abierto ahora" */
+
+  /* Familias tipográficas */
+  --font-display: 'Anton', 'Barlow Condensed', Impact, sans-serif;
+  --font-cond:    'Barlow Condensed', 'Barlow', sans-serif;
+  --font-body:    'Barlow', 'Segoe UI', sans-serif;
+
+  /* ── AJUSTES DEL HERO ───────────────────────────────────────
+       --logo-w      : ancho del logo en el hero.
+       --hero-h      : alto del bloque navy del hero.
+       --rays-op     : intensidad de los rayos de sol del fondo.
+     ─────────────────────────────────────────────────────────── */
+  --logo-w:  clamp(230px, 62vw, 360px);
+  --hero-h:  clamp(220px, 46vw, 320px);
+  --rays-op: 0.30;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy-deep);
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--cream);
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HERO STRIPE ── */
+.hero-stripe {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--red), var(--cream), var(--red), transparent);
+}
+
+/* ── HERO: bloque navy con rayos + logo ── */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: var(--hero-h);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 38%, #0B3160 0%, var(--navy) 46%, #071F3C 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(34px, 8vw, 46px) 20px;
+}
+
+/* Rayos de sol: replican el destello que sale del taco en el logo */
+.hero-rays {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 150vmax; height: 150vmax;
+  transform: translate(-50%, -50%);
+  background: repeating-conic-gradient(from 8deg at 50% 50%,
+    rgba(245,59,63,0.55) 0deg 1.6deg,
+    transparent 1.6deg 9deg);
+  opacity: var(--rays-op);
+  /* Se desvanecen hacia afuera para que no toquen los bordes */
+  -webkit-mask-image: radial-gradient(closest-side, #000 8%, rgba(0,0,0,0.55) 26%, transparent 60%);
+          mask-image: radial-gradient(closest-side, #000 8%, rgba(0,0,0,0.55) 26%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Brillo detrás del logo para separarlo del fondo */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(58% 46% at 50% 46%, rgba(9,41,79,0.72) 0%, rgba(9,41,79,0) 72%),
+    linear-gradient(to bottom, rgba(6,28,56,0.55) 0%, rgba(6,28,56,0) 35%, rgba(6,28,56,0.85) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── SELECTOR DE IDIOMA ── */
+.lang-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(6,28,56,0.62);
+  border: 1px solid rgba(237,243,247,0.20);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lang-btn {
+  font-family: var(--font-cond);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: var(--cream-dim);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  /* Área de toque cómoda en celular */
+  min-width: 44px;
+  min-height: 32px;
+}
+
+.lang-btn:hover { color: var(--cream); }
+
+.lang-btn.is-active {
+  background: var(--red);
+  color: #24060A;
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+/* ── LOGO centrado ── */
+.hero-logo {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo del archivo (proporción real 425:334) */
+.logo-img {
+  width: var(--logo-w);
+  max-width: 82vw;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 26px rgba(0,0,0,0.55));
+}
+
+/* Placeholder: se muestra solo si falta assets/img/logo.png. */
+.logo-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo-fallback .kicker {
+  font-family: var(--font-cond);
+  font-size: clamp(9px, 2.4vw, 11px);
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.logo-fallback .word,
+.logo-fallback .word2 {
+  font-family: var(--font-display);
+  color: var(--red);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-shadow: 0 3px 14px rgba(0,0,0,0.5);
+}
+
+.logo-fallback .word  { font-size: clamp(38px, 12vw, 58px); }
+.logo-fallback .word2 { font-size: clamp(29px, 9vw, 44px); }
+
+/* ── NAME AREA full-width ── */
+.logo-area {
+  width: 100%;
+  background: var(--navy-deep);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(22px, 6vw, 28px) 20px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.restaurant-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(30px, 8.4vw, 48px);
+  color: var(--cream);
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-align: center;
+  /* Anton lleva los acentos muy pegados al borde superior:
+     con menos de 1.08 se corta la tilde de TAQUERÍA al saltar línea */
+  line-height: 1.08;
+}
+
+.tagline {
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: clamp(12px, 3.4vw, 16px);
+  letter-spacing: 0.16em;
+  color: var(--red-light);
+  text-transform: uppercase;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.sub-tagline {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 2.7vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--cream-dim);
+  text-transform: uppercase;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.open-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: rgba(255,107,110,0.10);
+  border: 1px solid rgba(255,107,110,0.34);
+  border-radius: 20px;
+  font-family: var(--font-cond);
+  font-size: clamp(10px, 2.8vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--red-light);
+  text-transform: uppercase;
+  margin-top: 14px;
+}
+
+.pulse-dot {
+  width: 7px; height: 7px;
+  flex-shrink: 0;
+  background: var(--live);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ── CONTENT ── */
+.content {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 36px) clamp(16px, 4.5vw, 28px) 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── SOCIAL ROW ── */
+.social-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.social-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  padding: 16px 0;
+  border-radius: 8px;
+  background: var(--navy-2);
+  border: 1px solid var(--line);
+  color: var(--cream-dim);
+  font-family: var(--font-cond);
+  font-size: clamp(10px, 2.8vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  flex: 1;
+}
+
+.social-btn:hover { background: var(--navy-3); border-color: var(--red-muted); color: var(--red-light); }
+
+.social-btn svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* ── BANNER DE PROMOCIONES ── */
+.promo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: clamp(168px, 44vw, 210px);
+  border-radius: 12px;
+  border: 1px solid rgba(255,107,110,0.34);
+  background: var(--navy-2);
+  text-decoration: none;
+  margin-bottom: 14px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.promo:hover { border-color: var(--red-light); transform: translateY(-2px); }
+
+.promo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* La foto se oscurece y se tiñe de navy para que el texto se lea */
+  filter: saturate(1.05);
+}
+
+/* Degradado sobre la foto: el texto va del lado oscuro */
+.promo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg,
+    rgba(6,28,56,0.95) 0%,
+    rgba(6,28,56,0.86) 42%,
+    rgba(9,41,79,0.42) 78%,
+    rgba(9,41,79,0.20) 100%);
+}
+
+.promo-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: clamp(18px, 5vw, 24px);
+  max-width: 78%;
+}
+
+.promo-eyebrow {
+  font-family: var(--font-cond);
+  font-size: clamp(10px, 2.7vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: #24060A;
+  background: var(--red);
+  padding: 3px 10px;
+  border-radius: 4px;
+}
+
+.promo-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 5.6vw, 30px);
+  font-weight: 400;
+  /* Igual que el h1: espacio para los acentos (CONSOMÉ) */
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-shadow: 0 2px 12px rgba(0,0,0,0.55);
+}
+
+.promo-sub {
+  font-size: clamp(12px, 3.2vw, 14px);
+  font-weight: 400;
+  color: rgba(237,243,247,0.82);
+  line-height: 1.35;
+}
+
+.promo-cta {
+  margin-top: 4px;
+  font-family: var(--font-cond);
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red-light);
+}
+
+/* ── BUTTONS ── */
+.cta-primary {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  background: var(--red);
+  color: #24060A;
+  text-align: center;
+  padding: 18px 22px;
+  font-family: var(--font-cond);
+  font-weight: 700;
+  font-size: clamp(14px, 3.8vw, 17px);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  transition: background 0.2s;
+}
+
+.cta-primary:hover { background: var(--red-hover); }
+
+.cta-secondary {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  background: transparent;
+  color: var(--cream);
+  text-align: center;
+  padding: 16px 22px;
+  font-family: var(--font-cond);
+  font-weight: 600;
+  font-size: clamp(13px, 3.6vw, 16px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1px solid var(--red-muted);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.cta-secondary:hover { border-color: var(--red-light); color: var(--red-light); }
+
+/* ── 2-COL GRID ── */
+.btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.btn-half {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  text-decoration: none;
+  background: var(--navy-2);
+  color: var(--cream-dim);
+  text-align: center;
+  padding: 22px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-half:hover { background: var(--navy-3); border-color: var(--red-muted); color: var(--red-light); }
+
+.btn-half svg {
+  width: 26px; height: 26px;
+  flex-shrink: 0;
+  stroke: var(--red-light); fill: none;
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.btn-half-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-half-label {
+  font-family: var(--font-cond);
+  font-size: clamp(11px, 2.9vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.btn-half-value {
+  font-family: var(--font-body);
+  font-size: clamp(13px, 3.5vw, 15px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--cream);
+  transition: color 0.2s;
+}
+
+.btn-half:hover .btn-half-value { color: var(--red-light); }
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(13px, 3.4vw, 16px);
+  letter-spacing: 0.24em;
+  color: var(--red-light);
+  text-transform: uppercase;
+  text-align: center;
+  margin: clamp(26px, 7vw, 34px) 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-label::before,
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ── GALERÍA DE FOTOS ──
+   En celular: tira horizontal que se desliza con el dedo.
+   En pantalla grande: rejilla de 3 columnas. */
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 68%;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.gallery::-webkit-scrollbar { height: 6px; }
+.gallery::-webkit-scrollbar-track { background: transparent; }
+.gallery::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+
+.gallery-item {
+  /* Es un <button> para que funcione con teclado */
+  scroll-snap-align: center;
+  display: block;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--navy-2);
+  cursor: pointer;
+  aspect-ratio: 1 / 1;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.gallery-item:hover { border-color: var(--red-muted); transform: translateY(-2px); }
+
+.gallery-item:focus-visible {
+  outline: 2px solid var(--red-light);
+  outline-offset: 2px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-hint {
+  font-family: var(--font-body);
+  font-size: clamp(10px, 2.7vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  text-align: center;
+  margin-top: 4px;
+  opacity: 0.8;
+}
+
+/* ── LIGHTBOX de la galería ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(3,14,28,0.94);
+  -webkit-backdrop-filter: blur(4px);
+          backdrop-filter: blur(4px);
+}
+
+.lightbox[hidden] { display: none; }
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 86vh;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 44px; height: 44px;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--cream);
+  background: rgba(12,50,96,0.85);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lightbox-close:hover { background: var(--red); color: #24060A; }
+
+/* ── HOURS ── */
+.hours-card {
+  background: var(--navy-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px clamp(16px, 4.5vw, 22px);
+  border-bottom: 1px solid var(--line-soft);
+  font-size: clamp(13px, 3.5vw, 15px);
+}
+
+.hours-row:last-child { border-bottom: none; }
+.hours-day  { color: var(--cream-dim); font-weight: 400; }
+
+.hours-time {
+  font-family: var(--font-cond);
+  color: var(--cream);
+  font-weight: 600;
+  font-size: clamp(13px, 3.5vw, 15px);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.hours-row.today { background: rgba(245,59,63,0.20); }
+.hours-row.today .hours-day  { color: var(--red-light); font-weight: 600; }
+.hours-row.today .hours-time { color: var(--cream); }
+
+.hours-row.hours-happy { background: rgba(237,243,247,0.05); border-top: 1px solid var(--line-soft); }
+.hours-row.hours-happy .hours-day  { color: var(--cream); letter-spacing: 0.04em; }
+.hours-row.hours-happy .hours-time { color: var(--cream); }
+
+/* ── FOOTER ── */
+.card-footer {
+  width: 100%;
+  background: var(--navy-deep);
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px 40px;
+  gap: 12px;
+}
+
+.footer-stripe {
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--red), var(--cream), var(--red), transparent);
+  margin-bottom: 24px;
+}
+
+/* El logo cierra la tarjeta, en chico */
+.footer-logo {
+  width: clamp(130px, 34vw, 170px);
+  height: auto;
+  display: block;
+  opacity: 0.92;
+}
+
+.footer-demo {
+  font-family: var(--font-cond);
+  font-size: clamp(10px, 2.6vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  opacity: 0.75;
+}
+
+.footer-credit {
+  font-family: var(--font-cond);
+  font-size: clamp(10px, 2.6vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #4E7099;
+}
+
+/* ── ESCRITORIO: la galería pasa a rejilla ── */
+@media (min-width: 601px) {
+  .gallery {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-columns: auto;
+    gap: 12px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+}
+
+/* ── CELULAR ── */
+@media (max-width: 600px) {
+  .content { padding-bottom: 44px; }
+
+  /* Call / Directions: una columna, icono a la izquierda */
+  .btn-grid { grid-template-columns: 1fr; }
+
+  .btn-half {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 14px;
+    padding: 16px 18px;
+  }
+
+  .btn-half-text { align-items: flex-start; }
+
+  .promo-body { max-width: 86%; }
+}
+
+/* Pantallas muy angostas (iPhone SE y similares) */
+@media (max-width: 360px) {
+  .social-btn { font-size: 9px; letter-spacing: 0.08em; }
+  .gallery { grid-auto-columns: 78%; }
+  .lang-toggle { top: 10px; right: 10px; }
+}
+
+/* Respeta a quien pide menos animación */
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot { animation: none; }
+  .promo, .gallery-item { transition: none; }
+  .promo:hover, .gallery-item:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}

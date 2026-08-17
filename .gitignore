@@ -1,0 +1,36 @@
+# ── Basura del sistema operativo ──
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# ── Editores ──
+.vscode/
+.idea/
+*.sublime-workspace
+*.code-workspace
+*~
+*.swp
+
+# ── Archivos temporales de prueba ──
+# Los archivos que empiezan con _ son pruebas locales,
+# no forman parte de las tarjetas.
+_probe.html
+_test-*.html
+
+# ── Respaldos y borradores ──
+*.bak
+*.tmp
+*.old
+*-backup.*
+*-anterior.*
+
+# ── Comprimidos que uno deja sin querer ──
+*.zip
+*.rar
+*.7z

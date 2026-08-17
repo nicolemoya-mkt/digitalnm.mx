@@ -1,0 +1,10 @@
+<!-- Volutas de vapor, como las que salen de la olla del logo.
+     El CSS repite este mosaico por todo el hero. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <g fill="none" stroke="#F7912F" stroke-width="9" stroke-linecap="round">
+    <path d="M42 22c-13 11-13 24 0 35s13 24 0 35"/>
+    <path d="M72 34c-9 8-9 17 0 25s9 17 0 25"/>
+    <path d="M142 112c-13 11-13 24 0 35s13 24 0 35"/>
+    <path d="M172 124c-9 8-9 17 0 25s9 17 0 25"/>
+  </g>
+</svg>

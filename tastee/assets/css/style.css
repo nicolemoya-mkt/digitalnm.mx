@@ -1,0 +1,719 @@
+/* ============================================================
+   Tastee Finger Foods — Digital Card (DEMO, datos ficticios)
+   Marca (tomada del logo): #004624 verde · #F3F1E4 crema · #D62400 rojo
+   Tipografía: Fredoka (títulos, redondeada como el logo)
+               Nunito (textos)
+   Designed by NMKT Digital
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Colores de marca — muestreados del logo */
+  --green-deep: #00301A;   /* footer, lo más oscuro */
+  --green:      #004624;   /* verde exacto del logo: fondo de la página */
+  --green-2:    #0A5230;   /* tarjetas y botones */
+  --green-3:    #0D6339;   /* hover */
+  --line:       #14603A;
+  --line-soft:  #0A4A2A;
+
+  --red:        #D62400;   /* rojo de la gota de salsa */
+  --red-hover:  #F02E08;
+  --red-light:  #FF8F7A;   /* rojo claro: textos chicos sobre verde.
+                              El rojo puro no se lee sobre el verde. */
+
+  --cream:      #F3F1E4;
+  --cream-dim:  #ADC0AF;
+
+  --live:       #7DDC8F;   /* verde claro para el punto de "Abierto ahora" */
+
+  /* ── AJUSTES DEL HERO ───────────────────────────────────────
+       --logo-w    : ancho del logo en el hero.
+       --hero-h    : alto del bloque verde del hero.
+       --chiles-op : qué tan visibles son los chiles del fondo.
+     ─────────────────────────────────────────────────────────── */
+  --logo-w:    clamp(230px, 64vw, 380px);
+  --hero-h:    clamp(230px, 48vw, 320px);
+  --chiles-op: 1;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--green);
+  min-height: 100vh;
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  color: var(--cream);
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: var(--hero-h);
+  overflow: hidden;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(34px, 8vw, 48px) 20px;
+}
+
+/* Chiles de fondo, como los del logo original */
+.hero-chiles {
+  position: absolute;
+  inset: 0;
+  background-image: url('../img/chiles.svg');
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  opacity: var(--chiles-op);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Oscurece las orillas para que el logo resalte del patrón */
+.hero-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 52% at 50% 50%, rgba(0,70,36,0.88) 0%, rgba(0,70,36,0.35) 60%, rgba(0,70,36,0) 100%),
+    linear-gradient(to bottom, rgba(0,48,26,0.55) 0%, rgba(0,48,26,0) 32%, rgba(0,48,26,0.75) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── SELECTOR DE IDIOMA ── */
+.lang-toggle {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(0,48,26,0.75);
+  border: 1.5px solid rgba(243,241,228,0.25);
+  border-radius: 999px;
+}
+
+.lang-btn {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--cream-dim);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  /* Área de toque cómoda en celular */
+  min-width: 44px;
+  min-height: 32px;
+}
+
+.lang-btn:hover { color: var(--cream); }
+
+.lang-btn.is-active {
+  background: var(--red);
+  color: var(--cream);
+}
+
+.lang-btn:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+
+/* ── LOGO ── */
+.hero-logo {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo del archivo (proporción real 765:511) */
+.logo-img {
+  width: var(--logo-w);
+  max-width: 84vw;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 22px rgba(0,24,12,0.5));
+}
+
+/* Placeholder: se muestra solo si falta assets/img/logo.png. */
+.logo-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.logo-fallback .word {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(48px, 15vw, 76px);
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.logo-fallback .word2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(14px, 4vw, 19px);
+  font-weight: 600;
+  color: var(--cream);
+  margin-top: 2px;
+}
+
+/* ── NAME AREA ── */
+.logo-area {
+  width: 100%;
+  background: var(--green-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(22px, 6vw, 30px) 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.restaurant-name {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: clamp(34px, 9vw, 52px);
+  color: var(--cream);
+  letter-spacing: -0.015em;
+  text-align: center;
+  line-height: 1.04;
+}
+
+.tagline {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 500;
+  font-size: clamp(14px, 3.8vw, 18px);
+  letter-spacing: 0.06em;
+  color: var(--red-light);
+  margin-top: 2px;
+  text-align: center;
+}
+
+.sub-tagline {
+  font-size: clamp(11px, 2.9vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  color: var(--cream-dim);
+  text-transform: uppercase;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.open-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  background: rgba(125,220,143,0.12);
+  border: 1.5px solid rgba(125,220,143,0.32);
+  border-radius: 999px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(11px, 2.9vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--live);
+  margin-top: 14px;
+}
+
+.pulse-dot {
+  width: 7px; height: 7px;
+  flex-shrink: 0;
+  background: var(--live);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* ── CONTENT ── */
+.content {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: clamp(24px, 6vw, 36px) clamp(16px, 4.5vw, 28px) 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── SOCIAL ROW ── */
+.social-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.social-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  padding: 16px 0;
+  border-radius: 16px;
+  background: var(--green-2);
+  border: 1.5px solid var(--line);
+  color: var(--cream-dim);
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(11px, 2.9vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  flex: 1;
+}
+
+.social-btn:hover { background: var(--green-3); border-color: var(--red-light); color: var(--cream); }
+
+.social-btn svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* El agujero del icono de Instagram toma el color del fondo del botón */
+.ig-hole { fill: var(--green-2); }
+.social-btn:hover .ig-hole { fill: var(--green-3); }
+
+/* ── BANNER DE PROMOCIONES ── */
+.promo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  min-height: clamp(172px, 45vw, 215px);
+  border-radius: 20px;
+  border: 1.5px solid var(--line);
+  background: var(--green-2);
+  text-decoration: none;
+  margin-bottom: 14px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.promo:hover { border-color: var(--red-light); transform: translateY(-2px); }
+
+.promo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Degradado verde sobre la foto: el texto va del lado sólido */
+.promo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg,
+    rgba(0,48,26,0.96) 0%,
+    rgba(0,70,36,0.90) 44%,
+    rgba(0,70,36,0.48) 76%,
+    rgba(0,70,36,0.15) 100%);
+}
+
+.promo-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: clamp(18px, 5vw, 24px);
+  max-width: 78%;
+}
+
+.promo-eyebrow {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(10px, 2.7vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream);
+  background: var(--red);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.promo-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(21px, 5.6vw, 30px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  text-shadow: 0 2px 12px rgba(0,24,12,0.5);
+}
+
+.promo-sub {
+  font-size: clamp(12px, 3.2vw, 14px);
+  font-weight: 400;
+  color: rgba(243,241,228,0.86);
+  line-height: 1.35;
+}
+
+.promo-cta {
+  margin-top: 4px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(12px, 3vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--red-light);
+}
+
+/* ── BUTTONS ── */
+.cta-primary {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  background: var(--red);
+  color: var(--cream);
+  text-align: center;
+  padding: 19px 22px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: clamp(15px, 4vw, 18px);
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  margin-bottom: 12px;
+  transition: background 0.2s;
+}
+
+.cta-primary:hover { background: var(--red-hover); }
+
+.cta-secondary {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  background: var(--green-2);
+  color: var(--cream);
+  text-align: center;
+  padding: 17px 22px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 500;
+  font-size: clamp(14px, 3.7vw, 16px);
+  letter-spacing: 0.04em;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.cta-secondary:hover { border-color: var(--red-light); background: var(--green-3); }
+
+/* ── 2-COL GRID ── */
+.btn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.btn-half {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  text-decoration: none;
+  background: var(--green-2);
+  color: var(--cream-dim);
+  text-align: center;
+  padding: 22px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-half:hover { background: var(--green-3); border-color: var(--red-light); color: var(--cream); }
+
+.btn-half svg {
+  width: 26px; height: 26px;
+  flex-shrink: 0;
+  stroke: var(--red-light); fill: none;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.btn-half-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-half-label {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(11px, 2.9vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: inherit;
+}
+
+.btn-half-value {
+  font-size: clamp(13px, 3.4vw, 15px);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--cream);
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: clamp(14px, 3.6vw, 17px);
+  letter-spacing: 0.04em;
+  color: var(--red-light);
+  text-align: center;
+  margin: clamp(26px, 7vw, 34px) 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-label::before,
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ── GALERÍA DE FOTOS ──
+   En celular: tira horizontal que se desliza con el dedo.
+   En pantalla grande: rejilla de 3 columnas. */
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 68%;
+  gap: 10px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.gallery::-webkit-scrollbar { height: 6px; }
+.gallery::-webkit-scrollbar-track { background: transparent; }
+.gallery::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+
+.gallery-item {
+  /* Es un <button> para que funcione con teclado */
+  scroll-snap-align: center;
+  display: block;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--green-2);
+  cursor: pointer;
+  aspect-ratio: 1 / 1;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.gallery-item:hover { border-color: var(--red-light); transform: translateY(-2px); }
+
+.gallery-item:focus-visible {
+  outline: 2px solid var(--red-light);
+  outline-offset: 2px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-hint {
+  font-size: clamp(11px, 2.8vw, 13px);
+  font-weight: 600;
+  color: var(--cream-dim);
+  text-align: center;
+  margin-top: 4px;
+}
+
+/* ── LIGHTBOX de la galería ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,30,16,0.94);
+}
+
+.lightbox[hidden] { display: none; }
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 86vh;
+  border-radius: 18px;
+  border: 3px solid var(--cream);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 44px; height: 44px;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--green-deep);
+  background: var(--cream);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.lightbox-close:hover { background: var(--red); color: var(--cream); }
+
+/* ── HOURS ── */
+.hours-card {
+  background: var(--green-2);
+  border: 1.5px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px clamp(16px, 4.5vw, 22px);
+  border-bottom: 1px solid var(--line-soft);
+  font-size: clamp(13px, 3.4vw, 15px);
+}
+
+.hours-row:last-child { border-bottom: none; }
+.hours-day  { color: var(--cream-dim); font-weight: 500; }
+
+.hours-time {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--cream);
+  font-weight: 500;
+  font-size: clamp(13px, 3.4vw, 15px);
+  white-space: nowrap;
+}
+
+/* Día de hoy: barra roja sólida + verde más claro.
+   Un rojo translúcido sobre el verde da un olivo sucio, por eso
+   el rojo va en el borde y no en el fondo. */
+.hours-row.today {
+  background: var(--green-3);
+  border-left: 5px solid var(--red);
+  padding-left: calc(clamp(16px, 4.5vw, 22px) - 5px);
+}
+
+.hours-row.today .hours-day  { color: var(--cream); font-weight: 700; }
+.hours-row.today .hours-time { color: var(--cream); }
+
+.hours-row.hours-happy { background: rgba(243,241,228,0.06); }
+.hours-row.hours-happy .hours-day {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--cream);
+  font-weight: 500;
+}
+
+/* ── FOOTER ── */
+.card-footer {
+  width: 100%;
+  background: var(--green-deep);
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(30px, 8vw, 42px) 24px clamp(30px, 8vw, 40px);
+  gap: 12px;
+}
+
+/* El logo crema cierra la tarjeta sobre el verde más oscuro */
+.footer-logo {
+  width: clamp(140px, 36vw, 180px);
+  height: auto;
+  display: block;
+  opacity: 0.95;
+}
+
+.footer-demo {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(10px, 2.6vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+}
+
+.footer-credit {
+  font-size: clamp(10px, 2.6vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6E8C77;
+}
+
+/* ── ESCRITORIO: la galería pasa a rejilla ── */
+@media (min-width: 601px) {
+  .gallery {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-columns: auto;
+    gap: 12px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+}
+
+/* ── CELULAR ── */
+@media (max-width: 600px) {
+  .content { padding-bottom: 44px; }
+
+  /* Call / Directions: una columna, icono a la izquierda */
+  .btn-grid { grid-template-columns: 1fr; }
+
+  .btn-half {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+    gap: 14px;
+    padding: 16px 18px;
+  }
+
+  .btn-half-text { align-items: flex-start; }
+
+  .promo-body { max-width: 88%; }
+}
+
+/* Pantallas muy angostas (iPhone SE y similares) */
+@media (max-width: 360px) {
+  .social-btn { font-size: 10px; letter-spacing: 0; }
+  .gallery { grid-auto-columns: 78%; }
+  .lang-toggle { top: 10px; right: 10px; }
+}
+
+/* Respeta a quien pide menos animación */
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot { animation: none; }
+  .promo, .gallery-item { transition: none; }
+  .promo:hover, .gallery-item:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}

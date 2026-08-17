@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     PORTADA — indice de las cuatro tarjetas digitales de demo.
+     Si publicas el repo con GitHub Pages, esta es la pagina que
+     se abre primero y desde aqui se entra a cada card.
+     Si no la quieres, borra este archivo: las cuatro cards
+     siguen funcionando por su cuenta.
+     ============================================================ -->
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjetas Digitales · NMKT Digital</title>
+<meta name="description" content="Cuatro ejemplos de tarjeta digital para restaurantes: Mexican Culture, Taquería Del Pueblo, Tastee y Panela Quente. Demos con datos ficticios.">
+<meta name="theme-color" content="#101418">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #101418;
+    --bg-2:     #171C22;
+    --bg-3:     #1F262E;
+    --line:     #2A333D;
+    --text:     #EEF2F6;
+    --text-dim: #9BA8B5;
+    --accent:   #6EA8FE;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: clamp(40px, 9vw, 76px) clamp(18px, 5vw, 32px) 64px;
+  }
+
+  /* ── Encabezado ── */
+  .eyebrow {
+    font-size: clamp(10px, 2.6vw, 12px);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(28px, 6.4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-top: 12px;
+  }
+
+  .lead {
+    color: var(--text-dim);
+    font-size: clamp(14px, 3.4vw, 17px);
+    margin-top: 14px;
+    max-width: 56ch;
+  }
+
+  /* Aviso de que todo es ficticio */
+  .warn {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-top: 26px;
+    padding: 14px 18px;
+    background: rgba(255,196,0,0.07);
+    border: 1px solid rgba(255,196,0,0.28);
+    border-left: 4px solid #FFC400;
+    border-radius: 10px;
+    font-size: clamp(13px, 3.2vw, 14px);
+    color: #F2E4BB;
+  }
+
+  .warn strong { color: #FFD24A; }
+
+  /* ── Rejilla de cards ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 34px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+  }
+
+  /* Franja de color con la paleta real de cada card */
+  .swatch {
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .swatch img {
+    max-width: 78%;
+    max-height: 68px;
+    height: auto;
+    display: block;
+  }
+
+  .card-body { padding: 16px 18px 18px; }
+
+  .card-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .card-kind {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-dim);
+    margin-top: 4px;
+  }
+
+  .chips {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+
+  .card-go {
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ── Qué traen todas ── */
+  h2 {
+    font-size: clamp(17px, 4vw, 21px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-top: clamp(40px, 8vw, 58px);
+  }
+
+  .feats {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .feats li {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .feats b { color: var(--text); font-weight: 600; }
+
+  footer {
+    margin-top: clamp(44px, 9vw, 64px);
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: #64717E;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">NMKT Digital</div>
+  <h1>Tarjetas digitales para restaurantes</h1>
+  <p class="lead">
+    Cuatro ejemplos, uno por marca. Cada tarjeta toma sus colores
+    del logo del negocio, y todas funcionan igual por dentro:
+    bilingüe, con banner de promociones, galería de fotos y
+    horario que se actualiza solo.
+  </p>
+
+  <div class="warn">
+    <span aria-hidden="true">⚠️</span>
+    <span>
+      <strong>Todo el contenido es ficticio.</strong>
+      Nombres, teléfonos, direcciones y links son de ejemplo y no
+      corresponden a ningún negocio real. Los teléfonos usan el
+      rango 555-01xx, reservado para demostraciones.
+    </span>
+  </div>
+
+  <div class="grid">
+
+    <a class="card" href="mexican-culture/">
+      <div class="swatch" style="background:#FFF7F1">
+        <img src="mexican-culture/assets/img/logo.png" alt="Mexican Culture" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Mexican Culture</div>
+        <div class="card-kind">Tema claro · Comida mexicana y catering</div>
+        <div class="chips">
+          <span class="chip" style="background:#E23A39"></span>
+          <span class="chip" style="background:#FFF7F1"></span>
+          <span class="chip" style="background:#2B1614"></span>
+        </div>
+        <div class="card-go">Ver tarjeta →</div>
+      </div>
+    </a>
+
+    <a class="card" href="taqueria-del-pueblo/">
+      <div class="swatch" style="background:#09294F">
+        <img src="taqueria-del-pueblo/assets/img/logo.png" alt="Taquería Del Pueblo" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Taquería Del Pueblo</div>
+        <div class="card-kind">Tema oscuro · Tacos, birria y catering</div>
+        <div class="chips">
+          <span class="chip" style="background:#F53B3F"></span>
+          <span class="chip" style="background:#09294F"></span>
+          <span class="chip" style="background:#EDF3F7"></span>
+        </div>
+        <div class="card-go">Ver tarjeta →</div>
+      </div>
+    </a>
+
+    <a class="card" href="tastee/">
+      <div class="swatch" style="background:#004624">
+        <img src="tastee/assets/img/logo.png" alt="Tastee Finger Foods" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Tastee</div>
+        <div class="card-kind">Tema oscuro · Alitas, papas y malteadas</div>
+        <div class="chips">
+          <span class="chip" style="background:#004624"></span>
+          <span class="chip" style="background:#F3F1E4"></span>
+          <span class="chip" style="background:#D62400"></span>
+        </div>
+        <div class="card-go">Ver tarjeta →</div>
+      </div>
+    </a>
+
+    <a class="card" href="panela-quente/">
+      <div class="swatch" style="background:#EF7B02">
+        <img src="panela-quente/assets/img/logo.png" alt="Panela Quente" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-name">Panela Quente</div>
+        <div class="card-kind">Naranja y verde · Cocina casera brasileña</div>
+        <div class="chips">
+          <span class="chip" style="background:#EF7B02"></span>
+          <span class="chip" style="background:#02685B"></span>
+          <span class="chip" style="background:#FFF6EC"></span>
+        </div>
+        <div class="card-go">Ver tarjeta →</div>
+      </div>
+    </a>
+
+  </div>
+
+  <h2>Qué trae cada tarjeta</h2>
+  <ul class="feats">
+    <li><b>Botón ES / EN.</b> Cambia toda la página y recuerda el idioma del visitante.</li>
+    <li><b>Abierto / Cerrado en vivo.</b> Calculado con la hora del visitante, resaltando el día de hoy.</li>
+    <li><b>Banner de promociones.</b> Espacio fijo para la oferta de la semana.</li>
+    <li><b>Galería de fotos.</b> Se desliza en celular, rejilla en computadora, y se amplían al tocarlas.</li>
+    <li><b>Ordenar, menú, reservar y reseñas.</b> Los cuatro botones que más se usan.</li>
+    <li><b>Responsiva de verdad.</b> Probada de 390 px a 1000 px, sin desbordamiento.</li>
+  </ul>
+
+  <footer>
+    Diseñado por NMKT Digital · Demos con datos ficticios
+  </footer>
+
+</div>
+</body>
+</html>
