@@ -1,5 +1,5 @@
 /* ============================================================
-   Panela Quente — Digital Card (DEMO, datos ficticios)
+   Panela Quente — Digital Card
 
    1. Idioma ES / EN
    2. Día actual + badge Abierto / Cerrado
@@ -203,4 +203,87 @@
 
   /* Arranca. Va al final para que renderBadge ya tenga el horario. */
   applyLang(initialLang());
+})();
+
+
+/* ============================================================
+   BOTONES FLOTANTES: WhatsApp y Compartir
+
+   Bloque independiente del resto del archivo. Se entera del
+   idioma mirando el atributo lang del <html>, que es lo que
+   cambia el selector ES/EN de arriba.
+   ============================================================ */
+
+(function () {
+  'use strict';
+
+  var T = {
+    share:    { en: 'Share this page',  es: 'Compartir esta página' },
+    whatsapp: { en: 'Chat on WhatsApp', es: 'Escríbenos por WhatsApp' },
+    copied:   { en: 'Link copied',      es: 'Link copiado' },
+    manual:   { en: 'Copy the link from the address bar',
+                es: 'Copia el link de la barra de direcciones' }
+  };
+
+  function lang() {
+    return document.documentElement.lang === 'es' ? 'es' : 'en';
+  }
+
+  var dock = document.querySelector('.fab-dock');
+  if (!dock) { return; }
+
+  var wa    = dock.querySelector('.fab-wa');
+  var share = dock.querySelector('.fab-share');
+  var toast = document.getElementById('toast');
+
+  /* Pone las etiquetas y el mensaje de WhatsApp en el idioma actual */
+  function syncLang() {
+    var L = lang();
+    if (share) { share.setAttribute('aria-label', T.share[L]); }
+    if (wa) {
+      wa.setAttribute('aria-label', T.whatsapp[L]);
+      var href = wa.getAttribute('data-href-' + L);
+      if (href) { wa.setAttribute('href', href); }
+    }
+  }
+
+  /* El selector ES/EN cambia <html lang>: asi nos enteramos */
+  if (window.MutationObserver) {
+    new MutationObserver(syncLang).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['lang']
+    });
+  }
+  syncLang();
+
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toast) { return; }
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2800);
+  }
+
+  if (share) {
+    share.addEventListener('click', function () {
+      var L = lang();
+      var url = location.href;
+
+      /* En celular abre el menu de compartir del sistema */
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: url }).catch(function () {});
+        return;
+      }
+      /* En computadora copia el link. Ojo: el portapapeles solo
+         funciona en https, no al abrir el archivo con doble clic. */
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(
+          function () { showToast(T.copied[L]); },
+          function () { showToast(T.manual[L]); }
+        );
+        return;
+      }
+      showToast(T.manual[L]);
+    });
+  }
 })();

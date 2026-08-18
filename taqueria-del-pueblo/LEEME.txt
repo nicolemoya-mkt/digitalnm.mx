@@ -6,16 +6,16 @@
 ====================================================
 
 
->>> IMPORTANTE: ESTA TARJETA ES UNA DEMO <<<
-------------------------------------------
-Todos los datos son INVENTADOS. No corresponden a ningun
-negocio real. Antes de usarla con un cliente hay que
-reemplazar TODO lo de la lista de mas abajo.
+DATOS QUE HAY QUE REEMPLAZAR
+----------------------------
+Estos son los valores de ejemplo que trae la tarjeta.
+Cambialos todos antes de publicarla para un cliente.
 
-  Negocio ....... Taqueria Del Pueblo  (ficticio)
+  Negocio ....... Taqueria Del Pueblo  (cambiar)
   Telefono ...... (555) 555-0142       (rango 555-01xx, reservado
-                                        para ejemplos, no existe)
-  Direccion ..... 1842 Mercado Ave, Vista Alegre, TX 78230 (ficticia)
+          `-- og.jpg              Imagen al compartir el link
+                              para ejemplos, no existe)
+  Direccion ..... 1842 Mercado Ave, Vista Alegre, TX 78230 (cambiar)
   Links ......... todos apuntan a example.com, un dominio que
                   la IANA reserva para demos. No es un sitio real.
   Fotos ......... son de Unsplash (gratis), cargadas por internet.
@@ -172,8 +172,6 @@ CHECKLIST PARA VOLVERLA REAL
 [ ] Las 6 fotos de la galeria (ver arriba)
 [ ] og:url y og:image
 [ ] Quitar el <meta name="robots" content="noindex">
-[ ] Quitar el aviso "Demo · Datos ficticios" del footer
-    (index.html, div class="footer-demo")
 
 [ ] Horario: si cambia, editalo en LOS DOS lados:
       - index.html, bloque "HOURS"

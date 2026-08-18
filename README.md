@@ -4,14 +4,6 @@ Cuatro ejemplos de tarjeta digital (tipo *link in bio*) para negocios de
 comida. Cada una toma sus colores del logo de la marca, y todas funcionan
 igual por dentro.
 
-> [!WARNING]
-> **Todo el contenido es ficticio.** Nombres, teléfonos, direcciones y
-> links son de ejemplo y no corresponden a ningún negocio real. Los
-> teléfonos usan el rango `555-01xx`, reservado para demostraciones, y
-> los links apuntan a `example.com`, un dominio que la IANA reserva para
-> este uso. Cada carpeta lleva `<meta name="robots" content="noindex">`
-> para que no se indexen mientras sean demos.
-
 ---
 
 ## Las cuatro tarjetas
@@ -91,8 +83,21 @@ Las rutas son relativas: si mueves archivos de lugar, se rompe. Sube cada
 carpeta completa.
 
 **Cada carpeta trae su propio `LEEME.txt`** con el manual detallado: qué
-cambiar para volverla real, cómo editar el horario, cómo reemplazar las
-fotos y las reglas de color de esa marca. Empieza por ahí.
+datos reemplazar, cómo editar el horario, cómo cambiar las fotos y las
+reglas de color de esa marca. Empieza por ahí.
+
+---
+
+## Antes de publicar una tarjeta
+
+Los datos de contacto que traen son valores de ejemplo. En cada
+`LEEME.txt` está la lista completa; lo esencial:
+
+- Nombre, teléfono y dirección del negocio
+- Los links reales: pedidos, menú, reservas, reseñas, redes y Google Maps
+- Las fotos de la galería y la del banner de promociones
+- El horario, que vive en **dos** lugares (ver abajo)
+- Quitar el `<meta name="robots" content="noindex">` para que Google la indexe
 
 ---
 

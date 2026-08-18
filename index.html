@@ -1,22 +1,24 @@
 <!DOCTYPE html>
 <!-- ============================================================
-     PORTADA — indice de las cuatro tarjetas digitales de demo.
+     PORTADA — indice de las tarjetas + informacion comercial.
      Si publicas el repo con GitHub Pages, esta es la pagina que
-     se abre primero y desde aqui se entra a cada card.
-     Si no la quieres, borra este archivo: las cuatro cards
-     siguen funcionando por su cuenta.
+     se abre primero y desde aqui se entra a cada tarjeta.
+
+     PARA CAMBIAR EL WHATSAPP: busca 522226600909 en este archivo.
+     Aparece en los tres botones. Formato: 52 (Mexico) + los 10
+     digitos, sin espacios y sin el signo +.
      ============================================================ -->
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tarjetas Digitales · NMKT Digital</title>
-<meta name="description" content="Cuatro ejemplos de tarjeta digital para restaurantes: Mexican Culture, Taquería Del Pueblo, Tastee y Panela Quente. Demos con datos ficticios.">
+<title>Tarjetas Digitales para Restaurantes · NMKT Digital</title>
+<meta name="description" content="Tarjeta digital y menú en línea para su restaurante. Cuatro ejemplos reales, promoción de tarjeta digital por $350 MXN y paquete anual desde $950 MXN.">
 <meta name="theme-color" content="#101418">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,11 +26,13 @@
   :root {
     --bg:       #101418;
     --bg-2:     #171C22;
-    --bg-3:     #1F262E;
+    --bg-3:     #1E252D;
     --line:     #2A333D;
     --text:     #EEF2F6;
     --text-dim: #9BA8B5;
     --accent:   #6EA8FE;
+    --green:    #25D366;
+    --gold:     #FFC24A;
   }
 
   body {
@@ -38,13 +42,15 @@
     font-size: 16px;
     line-height: 1.5;
     min-height: 100vh;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
 
   .wrap {
     max-width: 940px;
     margin: 0 auto;
-    padding: clamp(40px, 9vw, 76px) clamp(18px, 5vw, 32px) 64px;
+    /* Aire abajo para que el boton flotante no tape el final */
+    padding: clamp(36px, 8vw, 70px) clamp(18px, 5vw, 32px) clamp(96px, 20vw, 120px);
   }
 
   /* ── Encabezado ── */
@@ -71,29 +77,114 @@
     max-width: 56ch;
   }
 
-  /* Aviso de que todo es ficticio */
-  .warn {
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    margin-top: 26px;
-    padding: 14px 18px;
-    background: rgba(255,196,0,0.07);
-    border: 1px solid rgba(255,196,0,0.28);
-    border-left: 4px solid #FFC400;
-    border-radius: 10px;
-    font-size: clamp(13px, 3.2vw, 14px);
-    color: #F2E4BB;
+  h2 {
+    font-size: clamp(19px, 4.4vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin-top: clamp(42px, 9vw, 62px);
   }
 
-  .warn strong { color: #FFD24A; }
+  .h2-sub {
+    color: var(--text-dim);
+    font-size: clamp(13px, 3.2vw, 15px);
+    margin-top: 8px;
+    max-width: 56ch;
+  }
 
-  /* ── Rejilla de cards ── */
+  /* ══ BANNER GRANDE DE PROMOCION ══ */
+  .promo-hero {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    margin-top: clamp(28px, 6vw, 40px);
+    padding: clamp(24px, 5.5vw, 40px);
+    border-radius: 20px;
+    background:
+      radial-gradient(120% 140% at 12% 0%, #2B6BD4 0%, #1B3F86 45%, #14213F 100%);
+    border: 1px solid #3C77DB;
+    box-shadow: 0 16px 44px rgba(20,60,140,0.35);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .promo-hero:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 56px rgba(20,60,140,0.5);
+  }
+
+  .promo-tag {
+    display: inline-block;
+    font-size: clamp(10px, 2.6vw, 12px);
+    font-weight: 800;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: #14213F;
+    background: var(--gold);
+    padding: 5px 13px;
+    border-radius: 999px;
+  }
+
+  .promo-hero h3 {
+    font-size: clamp(26px, 7vw, 46px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-top: 16px;
+  }
+
+  .promo-price {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .promo-price .num {
+    font-size: clamp(44px, 13vw, 78px);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--gold);
+  }
+
+  .promo-price .cur {
+    font-size: clamp(14px, 3.4vw, 18px);
+    font-weight: 700;
+    color: #BFD4F5;
+    letter-spacing: 0.06em;
+  }
+
+  .promo-note {
+    font-size: clamp(13px, 3.2vw, 16px);
+    color: #C9DCFA;
+    margin-top: 12px;
+    max-width: 46ch;
+  }
+
+  .promo-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    background: var(--green);
+    color: #06331A;
+    font-size: clamp(13px, 3.3vw, 15px);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+
+  .promo-cta svg { width: 19px; height: 19px; fill: #06331A; }
+
+  /* ── Rejilla de tarjetas ── */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: 16px;
-    margin-top: 34px;
+    margin-top: 22px;
   }
 
   .card {
@@ -114,7 +205,6 @@
     box-shadow: 0 12px 30px rgba(0,0,0,0.45);
   }
 
-  /* Franja de color con la paleta real de cada card */
   .swatch {
     height: 92px;
     display: flex;
@@ -123,34 +213,13 @@
     padding: 12px;
   }
 
-  .swatch img {
-    max-width: 78%;
-    max-height: 68px;
-    height: auto;
-    display: block;
-  }
+  .swatch img { max-width: 78%; max-height: 68px; height: auto; display: block; }
 
   .card-body { padding: 16px 18px 18px; }
+  .card-name { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .card-kind { font-size: 12px; font-weight: 500; color: var(--text-dim); margin-top: 4px; }
 
-  .card-name {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-
-  .card-kind {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-dim);
-    margin-top: 4px;
-  }
-
-  .chips {
-    display: flex;
-    gap: 6px;
-    margin-top: 12px;
-    flex-wrap: wrap;
-  }
+  .chips { display: flex; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
 
   .chip {
     width: 15px; height: 15px;
@@ -167,40 +236,191 @@
     color: var(--accent);
   }
 
-  /* ── Qué traen todas ── */
-  h2 {
-    font-size: clamp(17px, 4vw, 21px);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    margin-top: clamp(40px, 8vw, 58px);
-  }
-
-  .feats {
+  /* ══ QUE INCLUYE DURANTE EL AÑO ══ */
+  .incluye {
     list-style: none;
+    margin-top: 20px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 10px;
-    margin-top: 16px;
   }
 
-  .feats li {
+  .incluye li {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
     background: var(--bg-2);
     border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 13px 16px;
-    font-size: 14px;
-    color: var(--text-dim);
+    border-radius: 12px;
+    padding: 15px 18px;
+    font-size: clamp(14px, 3.4vw, 16px);
   }
 
-  .feats b { color: var(--text); font-weight: 600; }
+  .incluye .tick {
+    flex-shrink: 0;
+    width: 23px; height: 23px;
+    border-radius: 50%;
+    background: rgba(37,211,102,0.15);
+    border: 1px solid rgba(37,211,102,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .incluye .tick svg {
+    width: 13px; height: 13px;
+    fill: none; stroke: var(--green);
+    stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* Nota de "sin contrato" */
+  .nocontrato {
+    margin-top: 18px;
+    padding: 18px 20px;
+    border-radius: 12px;
+    background: rgba(110,168,254,0.07);
+    border: 1px solid rgba(110,168,254,0.26);
+    border-left: 4px solid var(--accent);
+    font-size: clamp(13px, 3.3vw, 15px);
+    color: #CFDCEA;
+  }
+
+  .nocontrato b { color: var(--text); font-weight: 700; }
+
+  /* ══ PLANES ══ */
+  .planes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+  }
+
+  .plan {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .plan.destacado {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, rgba(255,194,74,0.09), var(--bg-2) 60%);
+  }
+
+  .plan-badge {
+    align-self: flex-start;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #2A1E00;
+    background: var(--gold);
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .plan-price .num {
+    font-size: clamp(34px, 8vw, 44px);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .plan-price .cur {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+
+  .plan-what {
+    font-size: clamp(13px, 3.2vw, 15px);
+    color: var(--text-dim);
+    margin-top: 12px;
+    flex: 1;
+  }
+
+  .plan-what b { color: var(--text); font-weight: 600; }
+
+  .plan-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 20px;
+    padding: 13px 20px;
+    border-radius: 999px;
+    background: var(--green);
+    color: #06331A;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    transition: filter 0.2s;
+  }
+
+  .plan-cta:hover { filter: brightness(1.08); }
+  .plan-cta svg { width: 18px; height: 18px; fill: #06331A; }
+
+  /* ── Detalles tecnicos, en corto ── */
+  .tecnico {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .tecnico li {
+    font-size: 13px;
+    color: var(--text-dim);
+    background: var(--bg-3);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 8px 15px;
+  }
 
   footer {
-    margin-top: clamp(44px, 9vw, 64px);
+    margin-top: clamp(46px, 9vw, 66px);
     padding-top: 22px;
     border-top: 1px solid var(--line);
     font-size: 12px;
     color: #64717E;
     letter-spacing: 0.04em;
+  }
+
+  /* ══ BOTON FLOTANTE DE WHATSAPP ══ */
+  .fab-wa {
+    position: fixed;
+    right: clamp(14px, 4vw, 22px);
+    bottom: clamp(14px, 4vw, 22px);
+    z-index: 90;
+    width: 60px; height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.42);
+    transition: transform 0.18s, box-shadow 0.18s;
+  }
+
+  .fab-wa:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,0.5); }
+  .fab-wa:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .fab-wa svg { width: 33px; height: 33px; fill: #FFFFFF; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card, .promo-hero, .fab-wa { transition: none; }
+    .card:hover, .promo-hero:hover, .fab-wa:hover { transform: none; }
   }
 </style>
 </head>
@@ -210,21 +430,37 @@
   <div class="eyebrow">NMKT Digital</div>
   <h1>Tarjetas digitales para restaurantes</h1>
   <p class="lead">
-    Cuatro ejemplos, uno por marca. Cada tarjeta toma sus colores
-    del logo del negocio, y todas funcionan igual por dentro:
-    bilingüe, con banner de promociones, galería de fotos y
-    horario que se actualiza solo.
+    Su negocio en un solo link: menú, promociones, ubicación y
+    WhatsApp. Se abre al instante en cualquier teléfono, sin que
+    el cliente tenga que descargar nada.
   </p>
 
-  <div class="warn">
-    <span aria-hidden="true">⚠️</span>
-    <span>
-      <strong>Todo el contenido es ficticio.</strong>
-      Nombres, teléfonos, direcciones y links son de ejemplo y no
-      corresponden a ningún negocio real. Los teléfonos usan el
-      rango 555-01xx, reservado para demostraciones.
+  <!-- ══════════ BANNER DE PROMOCION ══════════ -->
+  <a class="promo-hero"
+     href="https://wa.me/522226600909?text=Hola%2C%20me%20interesa%20la%20promoci%C3%B3n%20de%20tarjeta%20digital%20de%20%24350"
+     target="_blank" rel="noopener">
+    <span class="promo-tag">Promoción exclusiva</span>
+    <h3>Tarjeta digital</h3>
+    <div class="promo-price">
+      <span class="num">$350</span>
+      <span class="cur">MXN</span>
+    </div>
+    <p class="promo-note">
+      Su tarjeta digital completa, con todos los botones y su
+      diseño a partir de su logo. Sin menú digital ni póster.
+    </p>
+    <span class="promo-cta">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2.5C6.79 2.5 2.52 6.77 2.52 12.02c0 1.68.44 3.32 1.28 4.77L2.5 21.5l4.85-1.27a9.47 9.47 0 0 0 4.69 1.22h.01c5.25 0 9.52-4.27 9.52-9.52 0-2.54-.99-4.93-2.79-6.73a9.45 9.45 0 0 0-6.74-2.7zm0 17.4h-.01a7.9 7.9 0 0 1-4.02-1.1l-.29-.17-2.99.78.8-2.92-.19-.3a7.87 7.87 0 0 1-1.21-4.2c0-4.36 3.55-7.9 7.91-7.9 2.11 0 4.1.83 5.59 2.32a7.85 7.85 0 0 1 2.31 5.59c0 4.36-3.55 7.9-7.9 7.9z"/><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+      Lo quiero por WhatsApp
     </span>
-  </div>
+  </a>
+
+  <!-- ══════════ EJEMPLOS ══════════ -->
+  <h2>Vea cuatro ejemplos</h2>
+  <p class="h2-sub">
+    Cada tarjeta toma sus colores del logo del negocio. Ábralas
+    en su teléfono para verlas como las verá su cliente.
+  </p>
 
   <div class="grid">
 
@@ -294,20 +530,104 @@
 
   </div>
 
-  <h2>Qué trae cada tarjeta</h2>
-  <ul class="feats">
-    <li><b>Botón ES / EN.</b> Cambia toda la página y recuerda el idioma del visitante.</li>
-    <li><b>Abierto / Cerrado en vivo.</b> Calculado con la hora del visitante, resaltando el día de hoy.</li>
-    <li><b>Banner de promociones.</b> Espacio fijo para la oferta de la semana.</li>
-    <li><b>Galería de fotos.</b> Se desliza en celular, rejilla en computadora, y se amplían al tocarlas.</li>
-    <li><b>Ordenar, menú, reservar y reseñas.</b> Los cuatro botones que más se usan.</li>
-    <li><b>Responsiva de verdad.</b> Probada de 390 px a 1000 px, sin desbordamiento.</li>
+  <!-- ══════════ QUE INCLUYE DURANTE EL AÑO ══════════ -->
+  <h2>Durante todo el año usted tiene</h2>
+
+  <ul class="incluye">
+    <li>
+      <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>
+      <span>Su tarjeta digital y menú en línea, siempre activos</span>
+    </li>
+    <li>
+      <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>
+      <span>Cambios de precios y platillos cuando los necesite</span>
+    </li>
+    <li>
+      <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>
+      <span>Sus botones de WhatsApp, Facebook, Instagram y reseñas de Google</span>
+    </li>
+    <li>
+      <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>
+      <span>Sección de promociones para lo que quiera empujar esa semana</span>
+    </li>
+    <li>
+      <span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>
+      <span>El póster QR diseñado, listo para imprimir</span>
+    </li>
+  </ul>
+
+  <div class="nocontrato">
+    <b>Al año usted decide si continúa o no.</b> No hay contrato que
+    lo amarre ni cobro automático. Yo le aviso un mes antes para que
+    lo platiquemos.
+  </div>
+
+  <!-- ══════════ PLANES ══════════ -->
+  <h2>El paquete completo</h2>
+  <p class="h2-sub">Tarjeta digital y menú digital, pagados por un año.</p>
+
+  <div class="planes">
+
+    <div class="plan">
+      <div class="plan-price">
+        <span class="num">$950</span>
+        <span class="cur">MXN / año</span>
+      </div>
+      <p class="plan-what">
+        <b>Tarjeta digital y menú digital</b> por un año, más el
+        <b>póster imprimible</b> con el QR de su menú.
+      </p>
+      <a class="plan-cta"
+         href="https://wa.me/522226600909?text=Hola%2C%20me%20interesa%20el%20paquete%20de%20%24950"
+         target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2.5C6.79 2.5 2.52 6.77 2.52 12.02c0 1.68.44 3.32 1.28 4.77L2.5 21.5l4.85-1.27a9.47 9.47 0 0 0 4.69 1.22h.01c5.25 0 9.52-4.27 9.52-9.52 0-2.54-.99-4.93-2.79-6.73a9.45 9.45 0 0 0-6.74-2.7zm0 17.4h-.01a7.9 7.9 0 0 1-4.02-1.1l-.29-.17-2.99.78.8-2.92-.19-.3a7.87 7.87 0 0 1-1.21-4.2c0-4.36 3.55-7.9 7.91-7.9 2.11 0 4.1.83 5.59 2.32a7.85 7.85 0 0 1 2.31 5.59c0 4.36-3.55 7.9-7.9 7.9z"/><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+        Lo quiero
+      </a>
+    </div>
+
+    <div class="plan destacado">
+      <span class="plan-badge">Un mes gratis</span>
+      <div class="plan-price">
+        <span class="num">$1,020</span>
+        <span class="cur">MXN / 13 meses</span>
+      </div>
+      <p class="plan-what">
+        Lo mismo del paquete anterior, pero con <b>un mes extra sin
+        costo</b>: trece meses en lugar de doce.
+      </p>
+      <a class="plan-cta"
+         href="https://wa.me/522226600909?text=Hola%2C%20me%20interesa%20el%20paquete%20de%20%241%2C020%20con%20un%20mes%20gratis"
+         target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2.5C6.79 2.5 2.52 6.77 2.52 12.02c0 1.68.44 3.32 1.28 4.77L2.5 21.5l4.85-1.27a9.47 9.47 0 0 0 4.69 1.22h.01c5.25 0 9.52-4.27 9.52-9.52 0-2.54-.99-4.93-2.79-6.73a9.45 9.45 0 0 0-6.74-2.7zm0 17.4h-.01a7.9 7.9 0 0 1-4.02-1.1l-.29-.17-2.99.78.8-2.92-.19-.3a7.87 7.87 0 0 1-1.21-4.2c0-4.36 3.55-7.9 7.91-7.9 2.11 0 4.1.83 5.59 2.32a7.85 7.85 0 0 1 2.31 5.59c0 4.36-3.55 7.9-7.9 7.9z"/><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+        Lo quiero
+      </a>
+    </div>
+
+  </div>
+
+  <ul class="tecnico">
+    <li>Bilingüe español / inglés</li>
+    <li>Avisa si está abierto o cerrado</li>
+    <li>Galería de fotos</li>
+    <li>Se ve bien en cualquier teléfono</li>
+    <li>Se abre sin descargar nada</li>
   </ul>
 
   <footer>
-    Diseñado por NMKT Digital · Demos con datos ficticios
+    NMKT Digital · WhatsApp 222 660 0909
   </footer>
 
 </div>
+
+<!-- Botón flotante de WhatsApp -->
+<a class="fab-wa"
+   href="https://wa.me/522226600909?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20tarjeta%20digital"
+   target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12.04 2.5C6.79 2.5 2.52 6.77 2.52 12.02c0 1.68.44 3.32 1.28 4.77L2.5 21.5l4.85-1.27a9.47 9.47 0 0 0 4.69 1.22h.01c5.25 0 9.52-4.27 9.52-9.52 0-2.54-.99-4.93-2.79-6.73a9.45 9.45 0 0 0-6.74-2.7zm0 17.4h-.01a7.9 7.9 0 0 1-4.02-1.1l-.29-.17-2.99.78.8-2.92-.19-.3a7.87 7.87 0 0 1-1.21-4.2c0-4.36 3.55-7.9 7.91-7.9 2.11 0 4.1.83 5.59 2.32a7.85 7.85 0 0 1 2.31 5.59c0 4.36-3.55 7.9-7.9 7.9z"/>
+    <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+  </svg>
+</a>
+
 </body>
 </html>

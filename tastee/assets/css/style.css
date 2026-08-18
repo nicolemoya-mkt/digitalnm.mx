@@ -1,5 +1,5 @@
 /* ============================================================
-   Tastee Finger Foods — Digital Card (DEMO, datos ficticios)
+   Tastee Finger Foods — Digital Card
    Marca (tomada del logo): #004624 verde · #F3F1E4 crema · #D62400 rojo
    Tipografía: Fredoka (títulos, redondeada como el logo)
                Nunito (textos)
@@ -653,15 +653,6 @@ body {
   opacity: 0.95;
 }
 
-.footer-demo {
-  font-family: 'Fredoka', sans-serif;
-  font-size: clamp(10px, 2.6vw, 12px);
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--cream-dim);
-}
-
 .footer-credit {
   font-size: clamp(10px, 2.6vw, 12px);
   font-weight: 600;
@@ -716,4 +707,86 @@ body {
   .promo, .gallery-item { transition: none; }
   .promo:hover, .gallery-item:hover { transform: none; }
   html { scroll-behavior: auto; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   BOTONES FLOTANTES: compartir y WhatsApp
+   Van fijos abajo a la derecha, siempre visibles.
+   ══════════════════════════════════════════════════════════ */
+.fab-dock {
+  position: fixed;
+  right: clamp(14px, 4vw, 22px);
+  bottom: clamp(14px, 4vw, 22px);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.fab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  text-decoration: none;
+  border: 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.32);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.fab:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.42); }
+.fab:focus-visible { outline: 3px solid #25D366; outline-offset: 3px; }
+
+/* Compartir: mas chico y con el color de la marca */
+.fab-share {
+  width: 46px; height: 46px;
+  background: var(--green-2);
+  border: 1.5px solid var(--line);
+  color: var(--cream);
+}
+
+.fab-share svg {
+  width: 20px; height: 20px;
+  fill: none; stroke: currentColor;
+  stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* WhatsApp: el verde oficial, para que se reconozca de inmediato */
+.fab-wa {
+  width: 58px; height: 58px;
+  background: #25D366;
+}
+
+.fab-wa svg { width: 32px; height: 32px; fill: #FFFFFF; }
+
+/* Aviso de "link copiado" cuando el telefono no tiene menu de compartir */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%) translateY(16px);
+  z-index: 95;
+  max-width: 82vw;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: rgba(12,12,12,0.90);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast.is-on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Aire extra abajo para que los botones no tapen el final del footer */
+.card-footer { padding-bottom: clamp(96px, 20vw, 116px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fab, .toast { transition: none; }
+  .fab:hover { transform: none; }
 }
